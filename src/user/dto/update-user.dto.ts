@@ -21,14 +21,6 @@ export class UpdateUserDTO {
   lastName?: string;
 
   @ApiPropertyOptional({
-    description: 'Phone number of the user',
-  })
-  @IsOptional()
-  @IsString()
-  @Trim()
-  phoneNumber?: string;
-
-  @ApiPropertyOptional({
     description: 'Email address of the user',
   })
   @IsOptional()

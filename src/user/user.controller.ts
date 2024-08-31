@@ -44,7 +44,6 @@ export class UserController {
       updates.avatarURL = imageUpload.url;
     }
 
-    if (updateUserDto.phoneNumber) updates.isPhoneNumberVerified = false;
     if (updateUserDto.email || updateUserDto.password) updates.isEmailVerified = false;
 
     return await this.userService.updateProfile(auth.id, updates);

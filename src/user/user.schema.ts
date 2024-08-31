@@ -25,23 +25,10 @@ export class User implements IUser {
   @Prop()
   password: string;
 
-  @Prop()
-  phoneNumber: string;
-
-  @Prop({
-    default: false,
-  })
-  isPhoneNumberVerified: boolean;
-
   @Prop({
     default: false,
   })
   isEmailVerified: boolean;
-
-  @Prop({
-    default: false,
-  })
-  isBvnVerified: boolean;
 
   @Prop({ unique: true, required: true, trim: true })
   email: string;

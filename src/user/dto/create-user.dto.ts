@@ -37,37 +37,12 @@ export class CreateUserDTO {
   password: string;
 
   @ApiProperty({
-    description: 'Phone number of the user',
-    example: '+1234567890',
-    required: false,
-  })
-  @IsString()
-  @Trim()
-  phoneNumber?: string;
-
-  @ApiProperty({
-    description: 'Indicates if the phone number is verified',
-    example: false,
-    required: false,
-  })
-  @IsBoolean()
-  isPhoneNumberVerified?: boolean;
-
-  @ApiProperty({
     description: 'Indicates if the email is verified',
     example: false,
     required: false,
   })
   @IsBoolean()
   isEmailVerified?: boolean;
-
-  @ApiProperty({
-    description: 'Indicates if the BVN is verified',
-    example: false,
-    required: false,
-  })
-  @IsBoolean()
-  isBvnVerified?: boolean;
 
   @ApiProperty({
     description: 'Email address of the user',

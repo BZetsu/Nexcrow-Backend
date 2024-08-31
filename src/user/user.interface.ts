@@ -4,10 +4,7 @@ export interface IUser {
   firstName: string;
   lastName: string;
   password: string;
-  phoneNumber: string;
-  isPhoneNumberVerified: boolean;
   isEmailVerified: boolean;
-  isBvnVerified: boolean;
   email: string;
   userType: string;
   role: string;
