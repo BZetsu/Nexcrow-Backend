@@ -4,7 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 export function setupSwagger(app: INestApplication): void {
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Nexus')
-    .setDescription('Nest.js template app with cookie auth implemented.')
+    .setDescription('Nexus Nest.js app with cookie auth implemented.')
     .setVersion('1.0')
     .build();
 
