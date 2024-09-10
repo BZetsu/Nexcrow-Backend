@@ -18,6 +18,7 @@ import {
 
 // import { CacheInterceptor, CacheModule } from '@nestjs/cache-manager';
 // import { APP_INTERCEPTOR } from '@nestjs/core';
+import { EscrowModule } from './escrow/escrow.module';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import {
     MailModule,
     UserModule,
     BucketModule,
+    EscrowModule,
   ],
   controllers: [AppController],
   providers: [
