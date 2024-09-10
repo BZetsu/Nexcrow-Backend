@@ -19,6 +19,7 @@ import {
 // import { CacheInterceptor, CacheModule } from '@nestjs/cache-manager';
 // import { APP_INTERCEPTOR } from '@nestjs/core';
 import { EscrowModule } from './escrow/escrow.module';
+import { paginatePlugin, searchPlugin } from './common/db-plugins';
 
 @Module({
   imports: [
@@ -38,6 +39,8 @@ import { EscrowModule } from './escrow/escrow.module';
         uri: config.get<string>('db.url'),
         connectionFactory: (connection) => {
           connection.plugin(mongooseAutoPopulate);
+          connection.plugin(paginatePlugin);
+          connection.plugin(searchPlugin);
           Logger.log('Database connected successfully');
           return connection;
         },

@@ -9,6 +9,7 @@ import {
   Param,
   Post,
   Patch,
+  Query,
 } from '@nestjs/common';
 import { CreateEscrowDto } from './dto/create-escrow.dto';
 import { EscrowService } from './escrow.service';
@@ -24,6 +25,7 @@ import {
 } from '@nestjs/swagger';
 import { InitEscrowDto, SubmitEscrowMaterialsDto, UpdateEscrowDto } from './dto/update-escrow.dto';
 import { throwError } from 'rxjs';
+import { FilterEscrowDto } from './dto/filter-escrow.dto';
 
 @Controller('escrow')
 @ApiTags('Escrow')
@@ -88,6 +90,21 @@ export class EscrowController {
     };
   }
 
+  @Get('/:freelancerAddress')
+  @ApiOperation({ summary: 'Find an escrow by its freelancer address' })
+  async findOne(@Param('freelancerAddress') freelancerAddress: string) {
+    const data = await this.escrowService.findOne({ freelancerAddress });
+    if (!data) throw new NotFoundException('Escrow not found');
+
+    return data;
+  }
+
+  @Get()
+  @ApiOperation({ summary: 'Search through all escrows with pagination' })
+  async findAll(@Query() filter: FilterEscrowDto) {
+    return await this.escrowService.findAll(filter);
+  }
+
   // Update Escrow (e.g. deadline, telegram_link, private)
   @Patch('update/:freelancerAddress')
   @ApiOperation({ summary: 'Update an escrow' })
@@ -126,15 +143,4 @@ export class EscrowController {
       data: deletedEscrow,
     };
   }
-
-  // Get Escrow by ID
-  // @Get(':id')
-  // @ApiOperation({ summary: 'Get an escrow by ID' })
-  // async getEscrow(@Param('id') id: string) {
-  //   const escrow = await this.escrowService.findOne({ _id: id });
-  //   if (!escrow) {
-  //     throw new BadRequestException('Escrow not found');
-  //   }
-  //   return escrow;
-  // }
 }
