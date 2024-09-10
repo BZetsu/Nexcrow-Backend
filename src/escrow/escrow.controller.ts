@@ -110,18 +110,22 @@ export class EscrowController {
   }
 
   // Cancel Escrow
-  // @Delete('cancel/:id')
-  // @ApiOperation({ summary: 'Cancel an escrow' })
-  // async cancelEscrow(@Param('id') id: string) {
-  //   const deletedEscrow = await this.escrowService.remove(id);
-  //   if (!deletedEscrow) {
-  //     throw new BadRequestException('Unable to cancel escrow');
-  //   }
-  //   return {
-  //     message: 'Escrow cancelled successfully',
-  //     deletedEscrow,
-  //   };
-  // }
+  @Delete('cancel/:freelancerAddress')
+  @ApiOperation({ summary: 'Cancel an escrow' })
+  async cancelEscrow(@Param('freelancerAddress') freelancerAddress: string) {
+    const escrowToDelete = await this.escrowService.findOne({
+      freelancerAddress,
+    });
+    if (!escrowToDelete) throw new NotFoundException('Escrow does not exist');
+
+    const deletedEscrow = await this.escrowService.remove(escrowToDelete.id);
+    if (!deletedEscrow) throw new BadRequestException('Unable to cancel escrow');
+
+    return {
+      message: 'Escrow cancelled successfully',
+      data: deletedEscrow,
+    };
+  }
 
   // Get Escrow by ID
   // @Get(':id')
