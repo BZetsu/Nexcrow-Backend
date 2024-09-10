@@ -11,6 +11,17 @@ export function ConvertToInt() {
   });
 }
 
+export function isValidBigInt() {
+  return Transform(({ value }) => {
+    try {
+      const bigIntValue = BigInt(value);
+      return bigIntValue.toString();
+    } catch (e: unknown) {
+      throw new BadRequestException(`Validation failed. "${value}" is not an integer.`);
+    }
+  });
+}
+
 export function ToLowerCase() {
   return Transform(({ value }) => {
     if (typeof value !== 'string')

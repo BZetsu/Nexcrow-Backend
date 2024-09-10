@@ -1,26 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { CreateEscrowDto } from './dto/create-escrow.dto';
-import { UpdateEscrowDto } from './dto/update-escrow.dto';
+import { GenericService } from 'src/common/providers/generic.service';
+import { IEscrowDocument } from './escrow.interface';
+import { Escrow } from './escrow.schema';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
 
 @Injectable()
-export class EscrowService {
-  create(createEscrowDto: CreateEscrowDto) {
-    return 'This action adds a new escrow';
-  }
-
-  findAll() {
-    return `This action returns all escrow`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} escrow`;
-  }
-
-  update(id: number, updateEscrowDto: UpdateEscrowDto) {
-    return `This action updates a #${id} escrow`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} escrow`;
+export class EscrowService extends GenericService<IEscrowDocument> {
+  constructor(@InjectModel(Escrow.name) bucketModel: Model<IEscrowDocument>) {
+    super(bucketModel); // Pass the model to the GenericService constructor
   }
 }

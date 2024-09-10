@@ -1,34 +1,118 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { EscrowService } from './escrow.service';
+import {
+  BadRequestException,
+  Body,
+  ConflictException,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { CreateEscrowDto } from './dto/create-escrow.dto';
+import { EscrowService } from './escrow.service';
+import { MESSAGES } from '../common/configs';
+import { SuccessResponseDTO } from 'src/common/dtos/response.dto';
+import {
+  ApiBadRequestResponse,
+  ApiInternalServerErrorResponse,
+  ApiOkResponse,
+  ApiTags,
+  ApiUnauthorizedResponse,
+  ApiOperation,
+} from '@nestjs/swagger';
 import { UpdateEscrowDto } from './dto/update-escrow.dto';
+import { throwError } from 'rxjs';
 
 @Controller('escrow')
+@ApiTags('Escrow')
+@ApiOkResponse({
+  description: 'Success',
+  type: SuccessResponseDTO,
+})
+@ApiInternalServerErrorResponse({ description: MESSAGES.INTERNAL_ERROR })
+@ApiBadRequestResponse({ description: MESSAGES.BAD_PARAMETERS })
+@ApiUnauthorizedResponse({ description: 'Unauthorized' })
 export class EscrowController {
   constructor(private readonly escrowService: EscrowService) {}
 
-  @Post()
-  create(@Body() createEscrowDto: CreateEscrowDto) {
-    return this.escrowService.create(createEscrowDto);
+  // Freelancer Apply - Store description, freelancerAddress, and escrow
+  @Post('apply')
+  @ApiOperation({ summary: 'Freelancer apply to an escrow' })
+  async freelancerApply(@Body() createEscrowDto: CreateEscrowDto) {
+    const isDuplicate = await this.escrowService.findOne({
+      freelancerAddress: createEscrowDto.freelancerAddress,
+    });
+    if (isDuplicate) throw new ConflictException('Freelancer address already exists');
+
+    const escrow = await this.escrowService.create(createEscrowDto);
+    return {
+      message: 'Escrow created successfully',
+      data: escrow,
+    };
   }
 
-  @Get()
-  findAll() {
-    return this.escrowService.findAll();
-  }
+  // Initialize Escrow
+  // @Post('init')
+  // @ApiOperation({ summary: 'Initialize an escrow' })
+  // async initEscrow(@Body() createEscrowDto: CreateEscrowDto) {
+  //   const escrow = await this.escrowService.create(createEscrowDto);
+  //   return {
+  //     message: 'Escrow initialized successfully',
+  //     escrow,
+  //   };
+  // }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.escrowService.findOne(+id);
-  }
+  // Submit Escrow Materials (materials added)
+  // @Post('submit/:id')
+  // @ApiOperation({ summary: 'Submit materials for an escrow' })
+  // async submitEscrowMaterials(
+  //   @Param('id') id: string,
+  //   @Body() submitDto: SubmitEscrowMaterialsDto,
+  // ) {
+  //   const escrow = await this.escrowService.update(id, submitDto);
+  //   return {
+  //     message: 'Materials submitted successfully',
+  //     escrow,
+  //   };
+  // }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateEscrowDto: UpdateEscrowDto) {
-    return this.escrowService.update(+id, updateEscrowDto);
-  }
+  // Update Escrow (e.g. deadline, telegram_link, private)
+  // @Put('update/:id')
+  // @ApiOperation({ summary: 'Update an escrow' })
+  // async updateEscrow(@Param('id') id: string, @Body() updateEscrowDto: UpdateEscrowDto) {
+  //   const updatedEscrow = await this.escrowService.update(id, updateEscrowDto);
+  //   if (!updatedEscrow) {
+  //     throw new BadRequestException('Unable to update escrow');
+  //   }
+  //   return {
+  //     message: 'Escrow updated successfully',
+  //     updatedEscrow,
+  //   };
+  // }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.escrowService.remove(+id);
-  }
+  // Cancel Escrow
+  // @Delete('cancel/:id')
+  // @ApiOperation({ summary: 'Cancel an escrow' })
+  // async cancelEscrow(@Param('id') id: string) {
+  //   const deletedEscrow = await this.escrowService.remove(id);
+  //   if (!deletedEscrow) {
+  //     throw new BadRequestException('Unable to cancel escrow');
+  //   }
+  //   return {
+  //     message: 'Escrow cancelled successfully',
+  //     deletedEscrow,
+  //   };
+  // }
+
+  // Get Escrow by ID
+  // @Get(':id')
+  // @ApiOperation({ summary: 'Get an escrow by ID' })
+  // async getEscrow(@Param('id') id: string) {
+  //   const escrow = await this.escrowService.findOne({ _id: id });
+  //   if (!escrow) {
+  //     throw new BadRequestException('Escrow not found');
+  //   }
+  //   return escrow;
+  // }
 }
