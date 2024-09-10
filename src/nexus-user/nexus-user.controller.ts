@@ -8,6 +8,7 @@ import {
   Delete,
   NotFoundException,
   Query,
+  ConflictException,
 } from '@nestjs/common';
 import { NexusUserService } from './nexus-user.service';
 import { CreateNexusUserDto } from './dto/create-nexus-user.dto';
@@ -36,7 +37,10 @@ export class NexusUserController {
 
   @Post('init')
   @ApiOperation({ summary: 'Initialize a new Nexus user' })
-  initUser(@Body() createNexusUserDto: CreateNexusUserDto) {
+  async initUser(@Body() createNexusUserDto: CreateNexusUserDto) {
+    const isDuplicate = await this.nexusUserService.findOne({ userId: createNexusUserDto.userId });
+    if (isDuplicate) throw new ConflictException('UserId already exists');
+
     return this.nexusUserService.create(createNexusUserDto);
   }
 
@@ -63,7 +67,7 @@ export class NexusUserController {
 
   @Delete('close/:id')
   @ApiOperation({ summary: 'Close and delete a Nexus user account' })
-  closeUser(@Param() uniqueIdDTO: UniqueIdDTO) {
+  async closeUser(@Param() uniqueIdDTO: UniqueIdDTO) {
     return this.nexusUserService.remove(uniqueIdDTO.id);
   }
 }
