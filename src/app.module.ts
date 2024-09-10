@@ -20,6 +20,7 @@ import {
 // import { APP_INTERCEPTOR } from '@nestjs/core';
 import { EscrowModule } from './escrow/escrow.module';
 import { paginatePlugin, searchPlugin } from './common/db-plugins';
+import { NexusUserModule } from './nexus-user/nexus-user.module';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { paginatePlugin, searchPlugin } from './common/db-plugins';
     // UserModule,
     BucketModule,
     EscrowModule,
+    NexusUserModule,
   ],
   controllers: [AppController],
   providers: [
