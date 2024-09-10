@@ -8,7 +8,7 @@ import {
   NotFoundException,
   Param,
   Post,
-  Put,
+  Patch,
 } from '@nestjs/common';
 import { CreateEscrowDto } from './dto/create-escrow.dto';
 import { EscrowService } from './escrow.service';
@@ -89,18 +89,25 @@ export class EscrowController {
   }
 
   // Update Escrow (e.g. deadline, telegram_link, private)
-  // @Put('update/:id')
-  // @ApiOperation({ summary: 'Update an escrow' })
-  // async updateEscrow(@Param('id') id: string, @Body() updateEscrowDto: UpdateEscrowDto) {
-  //   const updatedEscrow = await this.escrowService.update(id, updateEscrowDto);
-  //   if (!updatedEscrow) {
-  //     throw new BadRequestException('Unable to update escrow');
-  //   }
-  //   return {
-  //     message: 'Escrow updated successfully',
-  //     updatedEscrow,
-  //   };
-  // }
+  @Patch('update/:freelancerAddress')
+  @ApiOperation({ summary: 'Update an escrow' })
+  async updateEscrow(
+    @Param('freelancerAddress') freelancerAddress: string,
+    @Body() updateEscrowDto: UpdateEscrowDto,
+  ) {
+    const escrowToUpdate = await this.escrowService.findOne({
+      freelancerAddress,
+    });
+    if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
+
+    const updatedEscrow = await this.escrowService.update(escrowToUpdate.id, updateEscrowDto);
+    if (!updatedEscrow) throw new BadRequestException('Unable to update escrow');
+
+    return {
+      message: 'Escrow updated successfully',
+      data: updatedEscrow,
+    };
+  }
 
   // Cancel Escrow
   // @Delete('cancel/:id')
