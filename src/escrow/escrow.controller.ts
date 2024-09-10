@@ -69,19 +69,24 @@ export class EscrowController {
     };
   }
 
-  // // Submit Escrow Materials (materials added)
-  // @Post('submit/:id')
-  // @ApiOperation({ summary: 'Submit materials for an escrow' })
-  // async submitEscrowMaterials(
-  //   @Param('id') id: string,
-  //   @Body() submitDto: SubmitEscrowMaterialsDto,
-  // ) {
-  //   const escrow = await this.escrowService.update(id, submitDto);
-  //   return {
-  //     message: 'Materials submitted successfully',
-  //     escrow,
-  //   };
-  // }
+  // Submit Escrow Materials (materials added)
+  @Post('submit/:freelancerAddress')
+  @ApiOperation({ summary: 'Submit materials for an escrow' })
+  async submitEscrowMaterials(
+    @Param('freelancerAddress') freelancerAddress: string,
+    @Body() submitDto: SubmitEscrowMaterialsDto,
+  ) {
+    const escrowToUpdate = await this.escrowService.findOne({
+      freelancerAddress,
+    });
+    if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
+
+    const escrow = await this.escrowService.update(escrowToUpdate.id, submitDto);
+    return {
+      message: 'Materials for escrow submitted successfully',
+      data: escrow,
+    };
+  }
 
   // Update Escrow (e.g. deadline, telegram_link, private)
   // @Put('update/:id')
