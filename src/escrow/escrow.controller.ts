@@ -5,6 +5,7 @@ import {
   Controller,
   Delete,
   Get,
+  NotFoundException,
   Param,
   Post,
   Put,
@@ -21,7 +22,7 @@ import {
   ApiUnauthorizedResponse,
   ApiOperation,
 } from '@nestjs/swagger';
-import { UpdateEscrowDto } from './dto/update-escrow.dto';
+import { InitEscrowDto, SubmitEscrowMaterialsDto, UpdateEscrowDto } from './dto/update-escrow.dto';
 import { throwError } from 'rxjs';
 
 @Controller('escrow')
@@ -53,17 +54,22 @@ export class EscrowController {
   }
 
   // Initialize Escrow
-  // @Post('init')
-  // @ApiOperation({ summary: 'Initialize an escrow' })
-  // async initEscrow(@Body() createEscrowDto: CreateEscrowDto) {
-  //   const escrow = await this.escrowService.create(createEscrowDto);
-  //   return {
-  //     message: 'Escrow initialized successfully',
-  //     escrow,
-  //   };
-  // }
+  @Post('init')
+  @ApiOperation({ summary: 'Initialize an escrow' })
+  async initEscrow(@Body() initEscrowDto: InitEscrowDto) {
+    const escrowToUpdate = await this.escrowService.findOne({
+      freelancerAddress: initEscrowDto.freelancerAddress,
+    });
+    if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
 
-  // Submit Escrow Materials (materials added)
+    const escrow = await this.escrowService.update(escrowToUpdate.id, initEscrowDto);
+    return {
+      message: 'Escrow initialized successfully',
+      data: escrow,
+    };
+  }
+
+  // // Submit Escrow Materials (materials added)
   // @Post('submit/:id')
   // @ApiOperation({ summary: 'Submit materials for an escrow' })
   // async submitEscrowMaterials(
