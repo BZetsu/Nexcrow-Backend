@@ -135,21 +135,21 @@ export class InitEscrowDto {
   @IsNotEmpty()
   escrowAddress?: string;
 
-  @ApiPropertyOptional({
-    description: '(Update) Public key of the freelancer (as base58)',
-    example: '9xqHHH5NbBvgg1SPXEa5o3xPcmxAdk8FS5xUPzSjxrQ3',
-  })
-  @IsString()
-  @IsOptional()
-  freelancerAddress?: string;
+  // @ApiPropertyOptional({
+  //   description: '(Update) Public key of the freelancer (as base58)',
+  //   example: '9xqHHH5NbBvgg1SPXEa5o3xPcmxAdk8FS5xUPzSjxrQ3',
+  // })
+  // @IsString()
+  // @IsOptional()
+  // freelancerAddress?: string;
 
-  @ApiPropertyOptional({
-    description: '(Update) Indicates whether the escrow is private',
-    example: false,
-  })
-  @IsBoolean()
-  @IsOptional()
-  private?: boolean;
+  // @ApiPropertyOptional({
+  //   description: '(Update) Indicates whether the escrow is private',
+  //   example: false,
+  // })
+  // @IsBoolean()
+  // @IsOptional()
+  // private?: boolean;
 }
 
 export class SubmitEscrowMaterialsDto {
