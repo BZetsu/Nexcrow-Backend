@@ -39,14 +39,14 @@ import { FilterEscrowDto } from './dto/filter-escrow.dto';
 export class EscrowController {
   constructor(private readonly escrowService: EscrowService) {}
 
-  // Freelancer Apply - Store description, freelancerAddress, and escrow
+  // escrow Apply - Store description, escrowAddress, and escrow
   @Post('apply')
-  @ApiOperation({ summary: 'Freelancer apply to an escrow' })
-  async freelancerApply(@Body() createEscrowDto: CreateEscrowDto) {
+  @ApiOperation({ summary: 'escrow apply to an escrow' })
+  async escrowApply(@Body() createEscrowDto: CreateEscrowDto) {
     const isDuplicate = await this.escrowService.findOne({
-      freelancerAddress: createEscrowDto.freelancerAddress,
+      escrowAddress: createEscrowDto.escrowAddress,
     });
-    if (isDuplicate) throw new ConflictException('Freelancer address already exists');
+    if (isDuplicate) throw new ConflictException('escrow address already exists');
 
     const escrow = await this.escrowService.create(createEscrowDto);
     return {
@@ -60,7 +60,7 @@ export class EscrowController {
   @ApiOperation({ summary: 'Initialize an escrow' })
   async initEscrow(@Body() initEscrowDto: InitEscrowDto) {
     const escrowToUpdate = await this.escrowService.findOne({
-      freelancerAddress: initEscrowDto.freelancerAddress,
+      escrowAddress: initEscrowDto.escrowAddress,
     });
     if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
 
@@ -72,14 +72,14 @@ export class EscrowController {
   }
 
   // Submit Escrow Materials (materials added)
-  @Post('submit/:freelancerAddress')
+  @Post('submit/:escrowAddress')
   @ApiOperation({ summary: 'Submit materials for an escrow' })
   async submitEscrowMaterials(
-    @Param('freelancerAddress') freelancerAddress: string,
+    @Param('escrowAddress') escrowAddress: string,
     @Body() submitDto: SubmitEscrowMaterialsDto,
   ) {
     const escrowToUpdate = await this.escrowService.findOne({
-      freelancerAddress,
+      escrowAddress,
     });
     if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
 
@@ -90,10 +90,10 @@ export class EscrowController {
     };
   }
 
-  @Get('/:freelancerAddress')
-  @ApiOperation({ summary: 'Find an escrow by its freelancer address' })
-  async findOne(@Param('freelancerAddress') freelancerAddress: string) {
-    const data = await this.escrowService.findOne({ freelancerAddress });
+  @Get('/:escrowAddress')
+  @ApiOperation({ summary: 'Find an escrow by its escrow address' })
+  async findOne(@Param('escrowAddress') escrowAddress: string) {
+    const data = await this.escrowService.findOne({ escrowAddress });
     if (!data) throw new NotFoundException('Escrow not found');
 
     return data;
@@ -106,14 +106,14 @@ export class EscrowController {
   }
 
   // Update Escrow (e.g. deadline, telegram_link, private)
-  @Patch('update/:freelancerAddress')
+  @Patch('update/:escrowAddress')
   @ApiOperation({ summary: 'Update an escrow' })
   async updateEscrow(
-    @Param('freelancerAddress') freelancerAddress: string,
+    @Param('escrowAddress') escrowAddress: string,
     @Body() updateEscrowDto: UpdateEscrowDto,
   ) {
     const escrowToUpdate = await this.escrowService.findOne({
-      freelancerAddress,
+      escrowAddress,
     });
     if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
 
@@ -127,11 +127,11 @@ export class EscrowController {
   }
 
   // Cancel Escrow
-  @Delete('cancel/:freelancerAddress')
+  @Delete('cancel/:escrowAddress')
   @ApiOperation({ summary: 'Cancel an escrow' })
-  async cancelEscrow(@Param('freelancerAddress') freelancerAddress: string) {
+  async cancelEscrow(@Param('escrowAddress') escrowAddress: string) {
     const escrowToDelete = await this.escrowService.findOne({
-      freelancerAddress,
+      escrowAddress,
     });
     if (!escrowToDelete) throw new NotFoundException('Escrow does not exist');
 
