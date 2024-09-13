@@ -44,10 +44,10 @@ export class NexusUserController {
     return this.nexusUserService.create(createNexusUserDto);
   }
 
-  @Get('/:id')
-  @ApiOperation({ summary: 'Find a user by its id' })
-  async findOne(@Param() uniqueIdDto: UniqueIdDTO) {
-    const data = await this.nexusUserService.findOne({ _id: uniqueIdDto.id });
+  @Get('/:userId')
+  @ApiOperation({ summary: 'Find a user by its userId' })
+  async findOne(@Param('userId') userId: string) {
+    const data = await this.nexusUserService.findOne({ userId });
     if (!data) throw new NotFoundException('Nexus user not found');
 
     return data;
@@ -59,15 +59,21 @@ export class NexusUserController {
     return await this.nexusUserService.findAll(filter);
   }
 
-  @Patch('/:id')
+  @Patch('/:userId')
   @ApiOperation({ summary: 'Update a Nexus user' })
-  async updateUser(@Param() uniqueIdDto: UniqueIdDTO, @Body() updateNexusUser: UpdateNexusUserDto) {
-    return await this.nexusUserService.update(uniqueIdDto.id, updateNexusUser);
+  async updateUser(@Param('userId') userId: string, @Body() updateNexusUser: UpdateNexusUserDto) {
+    const data = await this.nexusUserService.findOne({ userId });
+    if (!data) throw new NotFoundException('Nexus user not found');
+
+    return await this.nexusUserService.update(data.id, updateNexusUser);
   }
 
-  @Delete('close/:id')
+  @Delete('close/:userId')
   @ApiOperation({ summary: 'Close and delete a Nexus user account' })
-  async closeUser(@Param() uniqueIdDTO: UniqueIdDTO) {
-    return this.nexusUserService.remove(uniqueIdDTO.id);
+  async closeUser(@Param('userId') userId: string) {
+    const data = await this.nexusUserService.findOne({ userId });
+    if (!data) throw new NotFoundException('Nexus user not found');
+
+    return this.nexusUserService.remove(data.id);
   }
 }
