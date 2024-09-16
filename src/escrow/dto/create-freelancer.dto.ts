@@ -17,7 +17,7 @@ export class CreateFreelancerDto {
   })
   @IsNumber()
   @IsNotEmpty()
-  createdAt: number;
+  createdAtUTC: number;
 
   @ApiProperty({
     type: 'string',
