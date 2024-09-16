@@ -46,7 +46,15 @@ export class EscrowController {
     const isDuplicate = await this.escrowService.findOne({
       escrowAddress: createEscrowDto.escrowAddress,
     });
-    if (isDuplicate) throw new ConflictException('escrow address already exists');
+
+    // if (isDuplicate) throw new ConflictException('escrow address already exists');
+    if (isDuplicate) {
+      const escrow = await this.escrowService.update(isDuplicate.id, createEscrowDto);
+      return {
+        message: 'Escrow updated successfully',
+        data: escrow,
+      };
+    }
 
     const escrow = await this.escrowService.create(createEscrowDto);
     return {
@@ -62,6 +70,7 @@ export class EscrowController {
     const escrowToUpdate = await this.escrowService.findOne({
       escrowAddress: initEscrowDto.escrowAddress,
     });
+
     // if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
     if (!escrowToUpdate) {
       const escrow = await this.escrowService.create(initEscrowDto);
