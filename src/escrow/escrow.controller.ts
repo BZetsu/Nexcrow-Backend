@@ -27,6 +27,7 @@ import { InitEscrowDto, SubmitEscrowMaterialsDto, UpdateEscrowDto } from './dto/
 import { throwError } from 'rxjs';
 import { FilterEscrowDto } from './dto/filter-escrow.dto';
 import { FreelancerService } from './freelancer.service';
+import { CreateFreelancerDto } from './dto/create-freelancer.dto';
 
 @Controller('escrow')
 @ApiTags('Escrow')
@@ -46,8 +47,8 @@ export class EscrowController {
   // escrow Apply - Store description, escrowAddress, and escrow
   @Post('apply')
   @ApiOperation({ summary: 'Freelancer apply to an escrow' })
-  async escrowApply(@Body() createEscrowDto: CreateEscrowDto) {
-    const escrow = await this.freelancerService.create(createEscrowDto);
+  async escrowApply(@Body() createFreelancerDto: CreateFreelancerDto) {
+    const escrow = await this.freelancerService.create(createFreelancerDto);
     return {
       message: 'Freelancer applied successfully',
       data: escrow,

@@ -16,17 +16,17 @@ export class Freelancer implements IFreelancer {
   @Prop({ default: null })
   contactName: string;
 
-  @Prop({ default: null })
-  deadline: number;
+  @Prop({ default: Date.now() })
+  createdAtUTC: number;
 
   @Prop({ default: null })
   amount: string;
 
-  @Prop({ default: null })
-  telegramLink: string;
+  // @Prop({ default: null })
+  // telegramLink: string;
 
-  @Prop()
-  materials?: string;
+  // @Prop()
+  // materials?: string;
 
   @Prop({ required: true })
   description: string;
@@ -37,8 +37,8 @@ export class Freelancer implements IFreelancer {
   @Prop()
   freelancerAddress?: string;
 
-  @Prop({ default: false })
-  private?: boolean;
+  // @Prop({ default: false })
+  // private?: boolean;
 }
 
 export const freelancerSchema = SchemaFactory.createForClass(Freelancer);
