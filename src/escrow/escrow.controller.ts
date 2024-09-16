@@ -62,7 +62,14 @@ export class EscrowController {
     const escrowToUpdate = await this.escrowService.findOne({
       escrowAddress: initEscrowDto.escrowAddress,
     });
-    if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
+    // if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
+    if (!escrowToUpdate) {
+      const escrow = await this.escrowService.create(initEscrowDto);
+      return {
+        message: 'Escrow created successfully',
+        data: escrow,
+      };
+    }
 
     const escrow = await this.escrowService.update(escrowToUpdate.id, initEscrowDto);
     return {
