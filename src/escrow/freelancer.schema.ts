@@ -1,0 +1,44 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { IFreelancer } from './freelancer.interface';
+
+@Schema({
+  timestamps: true,
+  toJSON: {
+    virtuals: true,
+    transform: function (doc, ret) {
+      delete ret._id;
+      delete ret.__v;
+      return ret;
+    },
+  },
+})
+export class Freelancer implements IFreelancer {
+  @Prop({ default: null })
+  contactName: string;
+
+  @Prop({ default: null })
+  deadline: number;
+
+  @Prop({ default: null })
+  amount: string;
+
+  @Prop({ default: null })
+  telegramLink: string;
+
+  @Prop()
+  materials?: string;
+
+  @Prop({ required: true })
+  description: string;
+
+  @Prop({ required: true })
+  escrowAddress: string;
+
+  @Prop()
+  freelancerAddress?: string;
+
+  @Prop({ default: false })
+  private?: boolean;
+}
+
+export const freelancerSchema = SchemaFactory.createForClass(Freelancer);

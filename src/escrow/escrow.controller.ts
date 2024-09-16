@@ -26,6 +26,7 @@ import {
 import { InitEscrowDto, SubmitEscrowMaterialsDto, UpdateEscrowDto } from './dto/update-escrow.dto';
 import { throwError } from 'rxjs';
 import { FilterEscrowDto } from './dto/filter-escrow.dto';
+import { FreelancerService } from './freelancer.service';
 
 @Controller('escrow')
 @ApiTags('Escrow')
@@ -37,28 +38,18 @@ import { FilterEscrowDto } from './dto/filter-escrow.dto';
 @ApiBadRequestResponse({ description: MESSAGES.BAD_PARAMETERS })
 @ApiUnauthorizedResponse({ description: 'Unauthorized' })
 export class EscrowController {
-  constructor(private readonly escrowService: EscrowService) {}
+  constructor(
+    private readonly escrowService: EscrowService,
+    private readonly freelancerService: FreelancerService,
+  ) {}
 
   // escrow Apply - Store description, escrowAddress, and escrow
   @Post('apply')
-  @ApiOperation({ summary: 'escrow apply to an escrow' })
+  @ApiOperation({ summary: 'Freelancer apply to an escrow' })
   async escrowApply(@Body() createEscrowDto: CreateEscrowDto) {
-    const isDuplicate = await this.escrowService.findOne({
-      escrowAddress: createEscrowDto.escrowAddress,
-    });
-
-    // if (isDuplicate) throw new ConflictException('escrow address already exists');
-    if (isDuplicate) {
-      const escrow = await this.escrowService.update(isDuplicate.id, createEscrowDto);
-      return {
-        message: 'Escrow updated successfully',
-        data: escrow,
-      };
-    }
-
-    const escrow = await this.escrowService.create(createEscrowDto);
+    const escrow = await this.freelancerService.create(createEscrowDto);
     return {
-      message: 'Escrow created successfully',
+      message: 'Freelancer applied successfully',
       data: escrow,
     };
   }
@@ -67,20 +58,7 @@ export class EscrowController {
   @Post('init')
   @ApiOperation({ summary: 'Initialize an escrow' })
   async initEscrow(@Body() initEscrowDto: InitEscrowDto) {
-    const escrowToUpdate = await this.escrowService.findOne({
-      escrowAddress: initEscrowDto.escrowAddress,
-    });
-
-    // if (!escrowToUpdate) throw new NotFoundException('Escrow does not exist');
-    if (!escrowToUpdate) {
-      const escrow = await this.escrowService.create(initEscrowDto);
-      return {
-        message: 'Escrow created successfully',
-        data: escrow,
-      };
-    }
-
-    const escrow = await this.escrowService.update(escrowToUpdate.id, initEscrowDto);
+    const escrow = await this.escrowService.create(initEscrowDto);
     return {
       message: 'Escrow initialized successfully',
       data: escrow,

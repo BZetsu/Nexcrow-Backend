@@ -38,16 +38,18 @@ export class NexusUserController {
   @Post('init')
   @ApiOperation({ summary: 'Initialize a new Nexus user' })
   async initUser(@Body() createNexusUserDto: CreateNexusUserDto) {
-    // const isDuplicate = await this.nexusUserService.findOne({ userId: createNexusUserDto.userId });
-    // if (isDuplicate) throw new ConflictException('UserId already exists');
+    const isDuplicate = await this.nexusUserService.findOne({
+      address: createNexusUserDto.address,
+    });
+    if (isDuplicate) throw new ConflictException('Anchor wallet address already exists');
 
     return this.nexusUserService.create(createNexusUserDto);
   }
 
-  @Get('/:userId')
-  @ApiOperation({ summary: 'Find a user by its userId' })
-  async findOne(@Param('userId') userId: string) {
-    const data = await this.nexusUserService.findOne({ userId });
+  @Get('/:address')
+  @ApiOperation({ summary: 'Find a user by its anchor wallet address' })
+  async findOne(@Param('address') address: string) {
+    const data = await this.nexusUserService.findOne({ address });
     if (!data) throw new NotFoundException('Nexus user not found');
 
     return data;
@@ -59,19 +61,19 @@ export class NexusUserController {
     return await this.nexusUserService.findAll(filter);
   }
 
-  @Patch('/:userId')
+  @Patch('/:address')
   @ApiOperation({ summary: 'Update a Nexus user' })
-  async updateUser(@Param('userId') userId: string, @Body() updateNexusUser: UpdateNexusUserDto) {
-    const data = await this.nexusUserService.findOne({ userId });
+  async updateUser(@Param('address') address: string, @Body() updateNexusUser: UpdateNexusUserDto) {
+    const data = await this.nexusUserService.findOne({ address });
     if (!data) throw new NotFoundException('Nexus user not found');
 
     return await this.nexusUserService.update(data.id, updateNexusUser);
   }
 
-  @Delete('close/:userId')
+  @Delete('close/:address')
   @ApiOperation({ summary: 'Close and delete a Nexus user account' })
-  async closeUser(@Param('userId') userId: string) {
-    const data = await this.nexusUserService.findOne({ userId });
+  async closeUser(@Param('address') address: string) {
+    const data = await this.nexusUserService.findOne({ address });
     if (!data) throw new NotFoundException('Nexus user not found');
 
     return this.nexusUserService.remove(data.id);
