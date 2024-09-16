@@ -1,32 +1,33 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import { isValidBigInt } from 'src/common/decorators/util.decorator';
 
 export class CreateFreelancerDto {
-  // @ApiProperty({
-  //   description: 'Name of the contact person for the escrow',
-  //   example: 'John Doe',
-  // })
-  // @IsString()
-  // @IsNotEmpty()
-  // contactName: string;
+  @ApiProperty({
+    description: 'Name of the contact person for the escrow',
+    example: 'John Doe',
+  })
+  @IsString()
+  @IsNotEmpty()
+  contactName: string;
 
-  // @ApiProperty({
-  //   description: 'Escrow deadline as a Unix timestamp (in seconds)',
-  //   example: 1672531199,
-  // })
-  // @IsNumber()
-  // @IsNotEmpty()
-  // deadline: number;
+  @ApiProperty({
+    description: 'Escrow deadline as a Unix timestamp (in seconds)',
+    example: 1672531199,
+  })
+  @IsNumber()
+  @IsNotEmpty()
+  createdAt: number;
 
-  // @ApiProperty({
-  //   type: 'string',
-  //   description: 'Amount for the escrow (in BigInt format, represented as a string)',
-  //   example: '1000000000000', // Representing a large number as a string
-  // })
-  // @IsString()
-  // @isValidBigInt()
-  // @IsNotEmpty()
-  // amount: string;
+  @ApiProperty({
+    type: 'string',
+    description: 'Amount for the escrow (in BigInt format, represented as a string)',
+    example: '1000000000000', // Representing a large number as a string
+  })
+  @IsString()
+  @isValidBigInt()
+  @IsNotEmpty()
+  amount: string;
 
   // @ApiProperty({
   //   description: 'Telegram link for communication',
