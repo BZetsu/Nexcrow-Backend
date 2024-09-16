@@ -4,6 +4,7 @@ import { EscrowController } from './escrow.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Escrow, escrowSchema } from './escrow.schema';
 import { Freelancer, freelancerSchema } from './freelancer.schema';
+import { FreelancerService } from './freelancer.service';
 
 @Module({
   imports: [
@@ -13,6 +14,6 @@ import { Freelancer, freelancerSchema } from './freelancer.schema';
     ]),
   ],
   controllers: [EscrowController],
-  providers: [EscrowService],
+  providers: [EscrowService, FreelancerService],
 })
 export class EscrowModule {}
