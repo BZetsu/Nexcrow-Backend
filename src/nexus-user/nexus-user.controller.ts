@@ -38,8 +38,8 @@ export class NexusUserController {
   @Post('init')
   @ApiOperation({ summary: 'Initialize a new Nexus user' })
   async initUser(@Body() createNexusUserDto: CreateNexusUserDto) {
-    const isDuplicate = await this.nexusUserService.findOne({ userId: createNexusUserDto.userId });
-    if (isDuplicate) throw new ConflictException('UserId already exists');
+    // const isDuplicate = await this.nexusUserService.findOne({ userId: createNexusUserDto.userId });
+    // if (isDuplicate) throw new ConflictException('UserId already exists');
 
     return this.nexusUserService.create(createNexusUserDto);
   }
