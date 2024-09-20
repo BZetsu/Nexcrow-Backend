@@ -8,7 +8,7 @@ import { NestFactory } from '@nestjs/core';
 import { setupSwagger } from './common/configs';
 import { TransformInterceptor } from './common/interceptors/transform.intrerceptor';
 import { ValidationPipe } from '@nestjs/common';
-import './common/utils/ping.util';
+// import './common/utils/ping.util';
 //self ping
 
 async function bootstrap() {
