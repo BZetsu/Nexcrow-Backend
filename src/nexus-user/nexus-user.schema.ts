@@ -19,25 +19,25 @@ export class NexusUser implements INexusUser {
   @Prop({ required: true })
   image: string;
 
-  @Prop({ required: true })
+  @Prop()
   category: string;
 
   @Prop({ required: true, type: [String] })
   roles: string[];
 
-  @Prop({ required: true })
+  @Prop()
   levelOfExpertise: string;
 
-  @Prop({ required: true })
+  @Prop()
   paymentRatePerHour: string; // You can convert this to BigInt when handling large numbers
 
-  @Prop({ required: true })
+  @Prop()
   profileOverview: string;
 
   @Prop({ required: true })
   others: string;
 
-  @Prop({ required: true })
+  @Prop()
   negotiation: string;
 
   @Prop()
@@ -49,13 +49,13 @@ export class NexusUser implements INexusUser {
   @Prop()
   tosp?: string;
 
-  @Prop({ required: true })
+  @Prop()
   timezone: string;
 
-  @Prop({ required: true })
+  @Prop()
   country: string;
 
-  @Prop()
+  @Prop({ required: true })
   twitter?: string;
 
   @Prop({ required: true })
