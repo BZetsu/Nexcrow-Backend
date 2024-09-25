@@ -128,13 +128,13 @@ export class UpdateNexusUserDto {
   @IsOptional()
   twitter: string;
 
-  @ApiPropertyOptional({
-    description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
-    example: '9b1qk3ld...93akjsf',
-  })
-  @IsString()
-  @IsOptional()
-  address: string;
+  // @ApiPropertyOptional({
+  //   description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
+  //   example: '9b1qk3ld...93akjsf',
+  // })
+  // @IsString()
+  // @IsOptional()
+  // address: string;
 
   // @ApiPropertyOptional({
   //   description: 'User ID, derived from user.toBase58()',
