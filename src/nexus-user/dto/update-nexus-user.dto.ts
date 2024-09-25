@@ -136,13 +136,13 @@ export class UpdateNexusUserDto {
   // @IsOptional()
   // address: string;
 
-  // @ApiPropertyOptional({
-  //   description: 'User ID, derived from user.toBase58()',
-  //   example: '8dsf13lj2...kdf918a',
-  // })
-  // @IsString()
-  // @IsOptional()
-  // userId: string;
+  @ApiPropertyOptional({
+    description: 'User ID, derived from user.toBase58()',
+    example: '8dsf13lj2...kdf918a',
+  })
+  @IsString()
+  @IsOptional()
+  userId: string;
 
   @ApiPropertyOptional({
     description: 'LinkedIn profile URL',
