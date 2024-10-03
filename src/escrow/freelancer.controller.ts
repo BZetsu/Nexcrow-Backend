@@ -31,7 +31,7 @@ import {
 import { FilterFreelancerDto } from './dto/filter-freelancer.dto';
 
 @Controller('freelancer')
-@ApiTags('Freelancer')
+@ApiTags('Freelancer Application')
 @ApiOkResponse({
   description: 'Success',
   type: SuccessResponseDTO,
@@ -42,31 +42,31 @@ import { FilterFreelancerDto } from './dto/filter-freelancer.dto';
 export class FreelancerController {
   constructor(private readonly freelancerService: FreelancerService) {}
 
-  // // freelancer Apply - Store description, escrowAddress, and freelancer
+  // // freelancer application Apply - Store description, escrowAddress, and freelancer application
   // @Post('apply')
-  // @ApiOperation({ summary: 'Freelancer apply to an freelancer' })
+  // @ApiOperation({ summary: 'Freelancer application apply to an freelancer application' })
   // async freelancerApply(@Body() createFreelancerDto: CreateFreelancerDto) {
-  //   const freelancer = await this.freelancerService.create(createFreelancerDto);
+  //   const freelancer application = await this.freelancerService.create(createFreelancerDto);
   //   return {
-  //     message: 'Freelancer applied successfully',
-  //     data: freelancer,
+  //     message: 'Freelancer application applied successfully',
+  //     data: freelancer application,
   //   };
   // }
 
-  // // Initialize Freelancer
+  // // Initialize Freelancer application
   // @Post('init')
-  // @ApiOperation({ summary: 'Initialize an freelancer' })
+  // @ApiOperation({ summary: 'Initialize an freelancer application' })
   // async initFreelancer(@Body() initFreelancerDto: InitFreelancerDto) {
-  //   const freelancer = await this.freelancerService.create(initFreelancerDto);
+  //   const freelancer application = await this.freelancerService.create(initFreelancerDto);
   //   return {
-  //     message: 'Freelancer initialized successfully',
-  //     data: freelancer,
+  //     message: 'Freelancer application initialized successfully',
+  //     data: freelancer application,
   //   };
   // }
 
-  // // Submit Freelancer Materials (materials added)
+  // // Submit Freelancer application Materials (materials added)
   // @Post('submit/:escrowAddress')
-  // @ApiOperation({ summary: 'Submit materials for an freelancer' })
+  // @ApiOperation({ summary: 'Submit materials for an freelancer application' })
   // async submitFreelancerMaterials(
   //   @Param('escrowAddress') escrowAddress: string,
   //   @Body() submitDto: SubmitFreelancerMaterialsDto,
@@ -74,20 +74,20 @@ export class FreelancerController {
   //   const freelancerToUpdate = await this.freelancerService.findOne({
   //     escrowAddress,
   //   });
-  //   if (!freelancerToUpdate) throw new NotFoundException('Freelancer does not exist');
+  //   if (!freelancerToUpdate) throw new NotFoundException('Freelancer application does not exist');
 
-  //   const freelancer = await this.freelancerService.update(freelancerToUpdate.id, submitDto);
+  //   const freelancer application = await this.freelancerService.update(freelancerToUpdate.id, submitDto);
   //   return {
-  //     message: 'Materials for freelancer submitted successfully',
-  //     data: freelancer,
+  //     message: 'Materials for freelancer application submitted successfully',
+  //     data: freelancer application,
   //   };
   // }
 
   @Get('/:id')
-  @ApiOperation({ summary: 'Find a freelancer by its unique id' })
+  @ApiOperation({ summary: 'Find a freelancer application by its unique id' })
   async findOne(@Param('id') id: string) {
     const data = await this.freelancerService.findOne({ _id: id });
-    if (!data) throw new NotFoundException('Freelancer not found');
+    if (!data) throw new NotFoundException('Freelancer application not found');
 
     return data;
   }
@@ -98,39 +98,40 @@ export class FreelancerController {
     return await this.freelancerService.findAll(filter);
   }
 
-  // Update Freelancer (e.g. deadline, telegram_link, private)
+  // Update Freelancer application (e.g. deadline, telegram_link, private)
   @Patch('update/:id')
-  @ApiOperation({ summary: 'Update a freelancer' })
+  @ApiOperation({ summary: 'Update a freelancer application' })
   async updateFreelancer(
     @Param('id') id: string,
     @Body() updateFreelancerDto: UpdateFreelancerDto,
   ) {
     const freelancerToUpdate = await this.freelancerService.findOne({ _id: id });
-    if (!freelancerToUpdate) throw new NotFoundException('Freelancer does not exist');
+    if (!freelancerToUpdate) throw new NotFoundException('Freelancer application does not exist');
 
     const updatedFreelancer = await this.freelancerService.update(id, updateFreelancerDto);
-    if (!updatedFreelancer) throw new BadRequestException('Unable to update freelancer');
+    if (!updatedFreelancer)
+      throw new BadRequestException('Unable to update freelancer application');
 
     return {
-      message: 'Freelancer updated successfully',
+      message: 'Freelancer application updated successfully',
       data: updatedFreelancer,
     };
   }
 
-  // // Cancel Freelancer
+  // // Cancel Freelancer application
   // @Delete('cancel/:escrowAddress')
-  // @ApiOperation({ summary: 'Cancel an freelancer' })
+  // @ApiOperation({ summary: 'Cancel an freelancer application' })
   // async cancelFreelancer(@Param('escrowAddress') escrowAddress: string) {
   //   const freelancerToDelete = await this.freelancerService.findOne({
   //     escrowAddress,
   //   });
-  //   if (!freelancerToDelete) throw new NotFoundException('Freelancer does not exist');
+  //   if (!freelancerToDelete) throw new NotFoundException('Freelancer application does not exist');
 
   //   const deletedFreelancer = await this.freelancerService.remove(freelancerToDelete.id);
-  //   if (!deletedFreelancer) throw new BadRequestException('Unable to cancel freelancer');
+  //   if (!deletedFreelancer) throw new BadRequestException('Unable to cancel freelancer application');
 
   //   return {
-  //     message: 'Freelancer cancelled successfully',
+  //     message: 'Freelancer application cancelled successfully',
   //     data: deletedFreelancer,
   //   };
   // }
