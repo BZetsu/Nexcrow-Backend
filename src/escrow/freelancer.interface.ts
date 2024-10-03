@@ -10,6 +10,7 @@ export interface IFreelancer {
   escrowAddress: string; // from anchorWallet.publicKey.toBase58()
   freelancerAddress?: string; // from freelancerApply
   // private?: boolean; // boolean, will be added later
+  status: string;
 }
 
 export interface IFreelancerDocument extends IFreelancer, Document {}

@@ -75,6 +75,14 @@ export class UpdateFreelancerDto {
   // @IsBoolean()
   // @IsOptional()
   // private?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Freelancer application status',
+    example: 'ongoing',
+  })
+  @IsString()
+  @IsOptional()
+  status: string;
 }
 
 // export class InitEscrowDto {

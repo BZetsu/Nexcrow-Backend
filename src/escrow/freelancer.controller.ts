@@ -98,29 +98,24 @@ export class FreelancerController {
     return await this.freelancerService.findAll(filter);
   }
 
-  // // Update Freelancer (e.g. deadline, telegram_link, private)
-  // @Patch('update/:escrowAddress')
-  // @ApiOperation({ summary: 'Update a freelancer' })
-  // async updateFreelancer(
-  //   @Param('escrowAddress') escrowAddress: string,
-  //   @Body() updateFreelancerDto: UpdateFreelancerDto,
-  // ) {
-  //   const freelancerToUpdate = await this.freelancerService.findOne({
-  //     escrowAddress,
-  //   });
-  //   if (!freelancerToUpdate) throw new NotFoundException('Freelancer does not exist');
+  // Update Freelancer (e.g. deadline, telegram_link, private)
+  @Patch('update/:id')
+  @ApiOperation({ summary: 'Update a freelancer' })
+  async updateFreelancer(
+    @Param('id') id: string,
+    @Body() updateFreelancerDto: UpdateFreelancerDto,
+  ) {
+    const freelancerToUpdate = await this.freelancerService.findOne({ _id: id });
+    if (!freelancerToUpdate) throw new NotFoundException('Freelancer does not exist');
 
-  //   const updatedFreelancer = await this.freelancerService.update(
-  //     freelancerToUpdate.id,
-  //     updateFreelancerDto,
-  //   );
-  //   if (!updatedFreelancer) throw new BadRequestException('Unable to update freelancer');
+    const updatedFreelancer = await this.freelancerService.update(id, updateFreelancerDto);
+    if (!updatedFreelancer) throw new BadRequestException('Unable to update freelancer');
 
-  //   return {
-  //     message: 'Freelancer updated successfully',
-  //     data: updatedFreelancer,
-  //   };
-  // }
+    return {
+      message: 'Freelancer updated successfully',
+      data: updatedFreelancer,
+    };
+  }
 
   // // Cancel Freelancer
   // @Delete('cancel/:escrowAddress')

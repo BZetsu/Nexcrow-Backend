@@ -85,6 +85,14 @@ export class FilterFreelancerDto {
   // @IsString()
   // @IsOptional()
   // private: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Freelancer application status',
+    example: 'ongoing',
+  })
+  @IsString()
+  @IsOptional()
+  status: string;
 }
 
 export class FilterFreelancerWithPaginationDto extends PartialType(FilterFreelancerDto) {
