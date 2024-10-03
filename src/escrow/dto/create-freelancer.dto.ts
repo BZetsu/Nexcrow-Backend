@@ -84,4 +84,12 @@ export class CreateFreelancerDto {
   @IsString()
   @IsOptional()
   status: string;
+
+  @ApiPropertyOptional({
+    description: 'Escrow deadline as a Unix timestamp (in seconds)',
+    example: 1672531199,
+  })
+  @IsNumber()
+  @IsOptional()
+  deadline: number;
 }

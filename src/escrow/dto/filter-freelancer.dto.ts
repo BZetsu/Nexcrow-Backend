@@ -7,6 +7,7 @@ import {
   IsMongoId,
   Min,
   IsNumberString,
+  IsNotEmpty,
 } from 'class-validator';
 import { ConvertToInt, isValidBigInt } from 'src/common/decorators/util.decorator';
 
@@ -93,6 +94,14 @@ export class FilterFreelancerDto {
   @IsString()
   @IsOptional()
   status: string;
+
+  @ApiPropertyOptional({
+    description: 'Escrow deadline as a Unix timestamp (in seconds)',
+    example: 1672531199,
+  })
+  @IsNumber()
+  @IsOptional()
+  deadline: number;
 }
 
 export class FilterFreelancerWithPaginationDto extends PartialType(FilterFreelancerDto) {

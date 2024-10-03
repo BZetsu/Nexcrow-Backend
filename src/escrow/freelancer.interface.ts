@@ -11,6 +11,7 @@ export interface IFreelancer {
   freelancerAddress?: string; // from freelancerApply
   // private?: boolean; // boolean, will be added later
   status: string;
+  deadline: number;
 }
 
 export interface IFreelancerDocument extends IFreelancer, Document {}

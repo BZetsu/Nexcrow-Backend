@@ -42,6 +42,9 @@ export class Freelancer implements IFreelancer {
 
   @Prop({ default: 'default' })
   status: string;
+
+  @Prop({ default: null })
+  deadline: number;
 }
 
 export const freelancerSchema = SchemaFactory.createForClass(Freelancer);
