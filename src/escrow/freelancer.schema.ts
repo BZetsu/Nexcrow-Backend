@@ -43,7 +43,7 @@ export class Freelancer implements IFreelancer {
   @Prop({ default: 'default' })
   status: string;
 
-  @Prop({ default: null })
+  @Prop({ default: 1727967165868 })
   deadline: number;
 }
 
