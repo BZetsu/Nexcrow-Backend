@@ -69,6 +69,14 @@ export class CreateFreelancerDto {
   @IsOptional()
   freelancerAddress?: string;
 
+  @ApiProperty({
+    description: 'Unique application address',
+    example: '9xqHHH5NbBvgg1SPXEa5o3xPcmxAdk8FS5xUPzSjxrQ3',
+  })
+  @IsString()
+  @IsNotEmpty()
+  applicationAddress: string;
+
   //   @ApiPropertyOptional({
   //     description: 'Indicates whether the escrow is private',
   //     example: false,

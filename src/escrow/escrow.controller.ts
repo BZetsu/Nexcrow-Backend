@@ -10,6 +10,7 @@ import {
   Post,
   Patch,
   Query,
+  ForbiddenException,
 } from '@nestjs/common';
 import { CreateEscrowDto } from './dto/create-escrow.dto';
 import { EscrowService } from './escrow.service';
@@ -48,6 +49,11 @@ export class EscrowController {
   @Post('apply')
   @ApiOperation({ summary: 'Freelancer apply to an escrow' })
   async escrowApply(@Body() createFreelancerDto: CreateFreelancerDto) {
+    const isDuplicate = await this.freelancerService.findOne({
+      applicationAddress: createFreelancerDto.applicationAddress,
+    });
+    if (isDuplicate) throw new ForbiddenException('Application address already exists');
+
     const escrow = await this.freelancerService.create(createFreelancerDto);
     return {
       message: 'Freelancer applied successfully',

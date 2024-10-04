@@ -9,6 +9,7 @@ export interface IFreelancer {
   description: string;
   escrowAddress: string; // from anchorWallet.publicKey.toBase58()
   freelancerAddress?: string; // from freelancerApply
+  applicationAddress: string; //unique application address
   // private?: boolean; // boolean, will be added later
   status: string;
   deadline: number;

@@ -37,6 +37,9 @@ export class Freelancer implements IFreelancer {
   @Prop()
   freelancerAddress?: string;
 
+  @Prop({ required: true })
+  applicationAddress: string;
+
   // @Prop({ default: false })
   // private?: boolean;
 

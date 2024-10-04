@@ -83,10 +83,10 @@ export class FreelancerController {
   //   };
   // }
 
-  @Get('/:id')
+  @Get('/:applicationAddress')
   @ApiOperation({ summary: 'Find a freelancer application by its unique id' })
-  async findOne(@Param('id') id: string) {
-    const data = await this.freelancerService.findOne({ _id: id });
+  async findOne(@Param('applicationAddress') applicationAddress: string) {
+    const data = await this.freelancerService.findOne({ applicationAddress });
     if (!data) throw new NotFoundException('Freelancer application not found');
 
     return data;
@@ -99,16 +99,19 @@ export class FreelancerController {
   }
 
   // Update Freelancer application (e.g. deadline, telegram_link, private)
-  @Patch('update/:id')
+  @Patch('update/:applicationAddress')
   @ApiOperation({ summary: 'Update a freelancer application' })
   async updateFreelancer(
-    @Param('id') id: string,
+    @Param('applicationAddress') applicationAddress: string,
     @Body() updateFreelancerDto: UpdateFreelancerDto,
   ) {
-    const freelancerToUpdate = await this.freelancerService.findOne({ _id: id });
+    const freelancerToUpdate = await this.freelancerService.findOne({ applicationAddress });
     if (!freelancerToUpdate) throw new NotFoundException('Freelancer application does not exist');
 
-    const updatedFreelancer = await this.freelancerService.update(id, updateFreelancerDto);
+    const updatedFreelancer = await this.freelancerService.update(
+      freelancerToUpdate.id,
+      updateFreelancerDto,
+    );
     if (!updatedFreelancer)
       throw new BadRequestException('Unable to update freelancer application');
 
