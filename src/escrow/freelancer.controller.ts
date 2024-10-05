@@ -121,21 +121,22 @@ export class FreelancerController {
     };
   }
 
-  // // Cancel Freelancer application
-  // @Delete('cancel/:escrowAddress')
-  // @ApiOperation({ summary: 'Cancel an freelancer application' })
-  // async cancelFreelancer(@Param('escrowAddress') escrowAddress: string) {
-  //   const freelancerToDelete = await this.freelancerService.findOne({
-  //     escrowAddress,
-  //   });
-  //   if (!freelancerToDelete) throw new NotFoundException('Freelancer application does not exist');
+  // Cancel Freelancer application
+  @Delete('delete/:applicationddress')
+  @ApiOperation({ summary: 'Delete a freelancer application' })
+  async cancelFreelancer(@Param('applicationAddress') applicationAddress: string) {
+    const freelancerToDelete = await this.freelancerService.findOne({
+      applicationAddress,
+    });
+    if (!freelancerToDelete) throw new NotFoundException('Freelancer application does not exist');
 
-  //   const deletedFreelancer = await this.freelancerService.remove(freelancerToDelete.id);
-  //   if (!deletedFreelancer) throw new BadRequestException('Unable to cancel freelancer application');
+    const deletedFreelancer = await this.freelancerService.remove(freelancerToDelete.id);
+    if (!deletedFreelancer)
+      throw new BadRequestException('Unable to delete freelancer application');
 
-  //   return {
-  //     message: 'Freelancer application cancelled successfully',
-  //     data: deletedFreelancer,
-  //   };
-  // }
+    return {
+      message: 'Freelancer application deleted successfully',
+      data: deletedFreelancer,
+    };
+  }
 }
