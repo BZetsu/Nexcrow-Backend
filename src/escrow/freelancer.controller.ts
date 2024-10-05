@@ -122,7 +122,7 @@ export class FreelancerController {
   }
 
   // Cancel Freelancer application
-  @Delete('delete/:applicationddress')
+  @Delete('delete/:applicationAddress')
   @ApiOperation({ summary: 'Delete a freelancer application' })
   async cancelFreelancer(@Param('applicationAddress') applicationAddress: string) {
     const freelancerToDelete = await this.freelancerService.findOne({
