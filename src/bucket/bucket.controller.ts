@@ -27,11 +27,13 @@ export class BucketController {
   @UseInterceptors(FileInterceptor('uploadedFile', upload))
   @ApiConsumes('multipart/form-data')
   @ApiBody({ type: FileUploadDTO })
-  @Auth()
-  async uploadFile(@UploadedFile() uploadedFile: MulterFile, @CurrentUser() auth: IUserDocument) {
+  // @Auth()
+  async uploadFile(
+    @UploadedFile() uploadedFile: MulterFile /*, @CurrentUser() auth: IUserDocument*/,
+  ) {
     if (!uploadedFile) throw new BadRequestException('No file uploaded');
 
-    return await this.bucketService.uploadToCloudinary(uploadedFile.path, undefined, auth.id);
+    return await this.bucketService.uploadToCloudinary(uploadedFile.path, undefined /*, auth.id*/);
   }
 
   @Post('upload-multiple')
