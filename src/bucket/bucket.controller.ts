@@ -39,8 +39,8 @@ export class BucketController {
   @UseInterceptors(AnyFilesInterceptor(upload))
   @ApiConsumes('multipart/form-data')
   @ApiBody({ type: MultiFileUploadDTO })
-  @Auth()
-  async create(@UploadedFiles() files: MulterFile[], @CurrentUser() auth: IUserDocument) {
+  // @Auth()
+  async create(@UploadedFiles() files: MulterFile[] /*, @CurrentUser() auth: IUserDocument*/) {
     const uploadedFiles = files.filter((file) => file.fieldname === 'uploadedFiles');
 
     if (uploadedFiles.length < 1) throw new BadRequestException('No files uploaded');
@@ -50,8 +50,8 @@ export class BucketController {
       uploadedFiles.map(async (file) => {
         const fileUploaded = await this.bucketService.uploadToCloudinary(
           file.path,
-          auth.id, // folder
-          auth.id, // author
+          'nexus', // folder
+          // author
         );
         return fileUploaded;
       }),
@@ -65,8 +65,8 @@ export class BucketController {
     summary: 'Delete a file uploaded to the platform bucket',
     description: 'This removes the file from the bucket database and from cloudinary itself',
   })
-  @Auth()
-  async deleteUpload(@Param('url') url: string, @CurrentUser() auth: IUserDocument) {
-    return await this.bucketService.deleteFromCloudinary(url, auth.id);
+  // @Auth()
+  async deleteUpload(@Param('url') url: string /*, @CurrentUser() auth: IUserDocument*/) {
+    return await this.bucketService.deleteFromCloudinary(url /*auth.id*/);
   }
 }
