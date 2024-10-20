@@ -50,7 +50,7 @@ export class NexusUser implements INexusUser {
   tosp?: string;
 
   @Prop()
-  timezone: string;
+  timeZone: string;
 
   @Prop()
   country: string;

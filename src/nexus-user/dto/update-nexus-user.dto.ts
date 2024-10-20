@@ -110,7 +110,7 @@ export class UpdateNexusUserDto {
   })
   @IsString()
   @IsOptional()
-  timezone: string;
+  timeZone: string;
 
   @ApiPropertyOptional({
     description: 'Country of the user',

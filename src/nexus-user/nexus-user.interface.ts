@@ -13,7 +13,7 @@ export interface INexusUser {
   portfolio?: string;
   resume?: string;
   tosp?: string;
-  timezone: string;
+  timeZone: string;
   country: string;
   twitter?: string;
   address: string; // from anchorWallet.publicKey.toBase58()

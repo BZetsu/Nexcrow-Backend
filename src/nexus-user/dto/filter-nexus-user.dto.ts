@@ -51,125 +51,6 @@ export class FilterNexusUserDto {
     example: '5000000000000000000', // Represents a large number (BigInt)
   })
   @IsNumberString()
-  @IsNotEmpty()
-  paymentRatePerHour: string;
-
-  @ApiPropertyOptional({
-    description: 'Profile overview or bio of the user',
-    example: 'Experienced full-stack developer with a focus on backend development.',
-  })
-  @IsString()
-  @IsNotEmpty()
-  profileOverview: string;
-
-  @ApiPropertyOptional({
-    description: 'Additional information about the user',
-    example: 'Available for contract work',
-  })
-  @IsString()
-  @IsNotEmpty()
-  others: string;
-
-  @ApiPropertyOptional({
-    description: 'Negotiation details for the user',
-    example: 'Open to negotiate on project-based tasks',
-  })
-  @IsString()
-  @IsNotEmpty()
-  negotiation: string;
-
-  @ApiPropertyOptional({
-    description: 'User portfolio link',
-    example: 'https://example.com/portfolio',
-  })
-  @IsString()
-  @IsUrl()
-  @IsOptional()
-  portfolio: string;
-
-  @ApiPropertyOptional({
-    description: 'User resume link',
-    example: 'https://example.com/resume.pdf',
-  })
-  @IsString()
-  @IsUrl()
-  @IsOptional()
-  resume: string;
-
-  @ApiPropertyOptional({
-    description: 'Terms of service page link',
-    example: 'https://example.com/tosp',
-  })
-  @IsString()
-  @IsUrl()
-  @IsOptional()
-  tosp: string;
-
-  @ApiPropertyOptional({
-    description: 'Timezone of the user',
-    example: 'GMT+1',
-  })
-  @IsString()
-  @IsNotEmpty()
-  timezone: string;
-
-  @ApiPropertyOptional({
-    description: 'Country of the user',
-    example: 'USA',
-  })
-  @IsString()
-  @IsNotEmpty()
-  country: string;
-
-  @ApiPropertyOptional({
-    description: 'Twitter handle of the user',
-    example: '@john_doe',
-  })
-  @IsString()
-  @IsOptional()
-  twitter: string;
-
-  @ApiPropertyOptional({
-    description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
-    example: '9b1qk3ld...93akjsf',
-  })
-  @IsString()
-  @IsNotEmpty()
-  address: string;
-
-  @ApiPropertyOptional({
-    description: 'User ID, derived from user.toBase58()',
-    example: '8dsf13lj2...kdf918a',
-  })
-  @IsString()
-  @IsNotEmpty()
-  userId: string;
-
-  @ApiPropertyOptional({
-    description: 'LinkedIn profile URL',
-    example: 'https://linkedin.com/in/johndoe',
-  })
-  @IsString()
-  @IsUrl()
-  @IsOptional()
-  linkedin: string;
-
-  @ApiPropertyOptional({
-    description: 'Discord ID of the user',
-    example: 'JohnDoe#1234',
-  })
-  @IsString()
-  @IsOptional()
-  discordId: string;
-
-  @ApiPropertyOptional({
-    description: 'Telegram ID of the user',
-    example: '@john_doe',
-  })
-  @IsString()
-  @IsOptional()
-  telegramId: string;
-
   @ApiPropertyOptional({
     description: 'Website of the user',
     example: 'https://johndoe.com',
@@ -178,4 +59,12 @@ export class FilterNexusUserDto {
   @IsUrl()
   @IsOptional()
   website: string;
+
+  @ApiPropertyOptional({
+    description: 'timezone of the user',
+    example: 'GMT',
+  })
+  @IsString()
+  @IsOptional()
+  timeZone: string;
 }
