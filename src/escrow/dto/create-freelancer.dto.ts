@@ -103,9 +103,9 @@ export class CreateFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Freelancer application time zone',
-    example: 'ongoing',
+    example: 'GMT + 1',
   })
   @IsString()
   @IsOptional()
-  timezone: string;
+  timeZone: string;
 }
