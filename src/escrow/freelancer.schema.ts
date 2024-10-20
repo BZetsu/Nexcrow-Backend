@@ -48,6 +48,9 @@ export class Freelancer implements IFreelancer {
 
   @Prop({ default: null })
   deadline: number;
+
+  @Prop({ default: null })
+  timeZone: string;
 }
 
 export const freelancerSchema = SchemaFactory.createForClass(Freelancer);

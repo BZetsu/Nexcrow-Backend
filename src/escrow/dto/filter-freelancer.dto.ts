@@ -102,6 +102,14 @@ export class FilterFreelancerDto {
   @IsNumberString()
   @IsOptional()
   deadline: number;
+
+  @ApiPropertyOptional({
+    description: 'Freelancer application time zone',
+    example: 'GMT+1',
+  })
+  @IsString()
+  @IsOptional()
+  timeZone: string;
 }
 
 export class FilterFreelancerWithPaginationDto extends PartialType(FilterFreelancerDto) {

@@ -100,4 +100,12 @@ export class CreateFreelancerDto {
   @IsNumber()
   @IsOptional()
   deadline: number;
+
+  @ApiPropertyOptional({
+    description: 'Freelancer application time zone',
+    example: 'ongoing',
+  })
+  @IsString()
+  @IsOptional()
+  timezone: string;
 }

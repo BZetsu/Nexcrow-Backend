@@ -13,6 +13,7 @@ export interface IFreelancer {
   // private?: boolean; // boolean, will be added later
   status: string;
   deadline: number;
+  timeZone: string;
 }
 
 export interface IFreelancerDocument extends IFreelancer, Document {}

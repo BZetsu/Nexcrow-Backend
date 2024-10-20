@@ -91,6 +91,14 @@ export class UpdateFreelancerDto {
   @IsNumber()
   @IsOptional()
   deadline: number;
+
+  @ApiPropertyOptional({
+    description: 'Freelancer application time zone',
+    example: 'GMT+1',
+  })
+  @IsString()
+  @IsOptional()
+  timeZone: string;
 }
 
 // export class InitEscrowDto {
