@@ -39,6 +39,9 @@ export class Escrow implements IEscrow {
 
   @Prop({ default: false })
   private?: boolean;
+
+  @Prop({ default: null })
+  submission: string;
 }
 
 export const escrowSchema = SchemaFactory.createForClass(Escrow);

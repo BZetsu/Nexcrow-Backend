@@ -77,6 +77,14 @@ export class FilterEscrowDto {
   @IsString()
   @IsOptional()
   private: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Submission',
+    example: '9xqHHH5Nb',
+  })
+  @IsString()
+  @IsOptional()
+  submission: string;
 }
 
 export class FilterEscrowWithPaginationDto extends PartialType(FilterEscrowDto) {

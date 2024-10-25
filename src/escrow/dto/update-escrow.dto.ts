@@ -75,6 +75,14 @@ export class UpdateEscrowDto {
   @IsBoolean()
   @IsOptional()
   private?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Submission',
+    example: '9xqHHH5Nb',
+  })
+  @IsString()
+  @IsOptional()
+  submission: string;
 }
 
 export class InitEscrowDto {
@@ -150,6 +158,14 @@ export class InitEscrowDto {
   // @IsBoolean()
   // @IsOptional()
   // private?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Submission',
+    example: '9xqHHH5Nb',
+  })
+  @IsString()
+  @IsOptional()
+  submission: string;
 }
 
 export class SubmitEscrowMaterialsDto {
@@ -225,4 +241,12 @@ export class SubmitEscrowMaterialsDto {
   // @IsBoolean()
   // @IsOptional()
   // private?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Submission',
+    example: '9xqHHH5Nb',
+  })
+  @IsString()
+  @IsOptional()
+  submission: string;
 }

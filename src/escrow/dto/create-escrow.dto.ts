@@ -69,11 +69,19 @@ export class CreateEscrowDto {
   @IsOptional()
   freelancerAddress?: string;
 
-     @ApiPropertyOptional({
-       description: 'Indicates whether the escrow is private',
-       example: false,
-     })
-     @IsBoolean()
-     @IsOptional()
-     private?: boolean;
+  @ApiPropertyOptional({
+    description: 'Indicates whether the escrow is private',
+    example: false,
+  })
+  @IsBoolean()
+  @IsOptional()
+  private?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Submission',
+    example: '9xqHHH5Nb',
+  })
+  @IsString()
+  @IsOptional()
+  submission?: string;
 }
