@@ -44,13 +44,13 @@ export class UpdateEscrowDto {
   // @IsOptional()
   // materials?: string;
 
-  // @ApiProperty({
-  //   description: 'Detailed description of the escrow',
-  //   example: 'This is a project for developing a website...',
-  // })
-  // @IsString()
-  // @IsNotEmpty()
-  // description: string;
+  @ApiPropertyOptional({
+    description: 'Detailed description of the escrow',
+    example: 'This is a project for developing a website...',
+  })
+  @IsString()
+  @IsOptional()
+  description: string;
 
   // @ApiProperty({
   //   description: 'Public key of the escrow wallet (as base58)',
@@ -202,12 +202,12 @@ export class SubmitEscrowMaterialsDto {
   // @IsNotEmpty()
   // telegramLink: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: 'Materials submitted for the escrow',
     example: 'Materials for the project...',
   })
   @IsString()
-  // @IsOptional()
+  @IsOptional()
   materials: string;
 
   // @ApiPropertyOptional({
