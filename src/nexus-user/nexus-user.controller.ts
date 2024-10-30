@@ -58,6 +58,7 @@ export class NexusUserController {
   @Get()
   @ApiOperation({ summary: 'Search through all Nexus users with pagination' })
   async findAll(@Query() filter: FilterNexusUserDto) {
+    console.log(filter);
     return await this.nexusUserService.findAll(filter);
   }
 

@@ -7,7 +7,7 @@ export class FilterNexusUserDto {
     example: 'John Doe',
   })
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   name: string;
 
   @ApiPropertyOptional({
@@ -16,7 +16,7 @@ export class FilterNexusUserDto {
   })
   @IsString()
   @IsUrl()
-  @IsNotEmpty()
+  @IsOptional()
   image: string;
 
   @ApiPropertyOptional({
@@ -24,7 +24,7 @@ export class FilterNexusUserDto {
     example: 'Developer',
   })
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   category: string;
 
   @ApiPropertyOptional({
@@ -35,7 +35,7 @@ export class FilterNexusUserDto {
   // @IsArray()
   // @IsString({ each: true })
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   roles: string; //[]
 
   @ApiPropertyOptional({
@@ -43,7 +43,7 @@ export class FilterNexusUserDto {
     example: 'Senior',
   })
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   levelOfExpertise: string;
 
   @ApiPropertyOptional({
@@ -51,6 +51,9 @@ export class FilterNexusUserDto {
     example: '5000000000000000000', // Represents a large number (BigInt)
   })
   @IsNumberString()
+  @IsOptional()
+  paymentRatePerHour: string;
+
   @ApiPropertyOptional({
     description: 'Website of the user',
     example: 'https://johndoe.com',
