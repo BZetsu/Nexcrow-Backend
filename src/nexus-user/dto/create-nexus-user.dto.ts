@@ -104,21 +104,21 @@ export class CreateNexusUserDto {
   // @IsOptional()
   // tosp?: string;
 
-  @ApiProperty({
-    description: 'Timezone of the user',
-    example: 'GMT+1',
-  })
-  @IsString()
-  @IsNotEmpty()
-  timezone: string;
+  // @ApiProperty({
+  //   description: 'Timezone of the user',
+  //   example: 'GMT+1',
+  // })
+  // @IsString()
+  // @IsNotEmpty()
+  // timeZone: string;
 
-  @ApiProperty({
-    description: 'Country of the user',
-    example: 'USA',
-  })
-  @IsString()
-  @IsNotEmpty()
-  country: string;
+  // @ApiProperty({
+  //   description: 'Country of the user',
+  //   example: 'USA',
+  // })
+  // @IsString()
+  // @IsNotEmpty()
+  // country: string;
 
   @ApiPropertyOptional({
     description: 'Twitter handle of the user',

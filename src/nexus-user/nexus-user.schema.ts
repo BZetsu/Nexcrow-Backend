@@ -49,10 +49,10 @@ export class NexusUser implements INexusUser {
   @Prop()
   tosp?: string;
 
-  @Prop()
+  @Prop({ default: null })
   timeZone: string;
 
-  @Prop()
+  @Prop({ default: null })
   country: string;
 
   @Prop({ required: true })
