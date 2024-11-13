@@ -1,7 +1,16 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString, IsArray, IsOptional, IsUrl, IsNumberString } from 'class-validator';
+import { INexusUser } from '../nexus-user.interface';
 
-export class UpdateNexusUserDto {
+export class UpdateNexusUserDto implements INexusUser {
+  // @ApiPropertyOptional({
+  //   description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
+  //   example: '9b1qk3ld...93akjsf',
+  // })
+  // @IsString()
+  // @IsOptional()
+  address: string = undefined;
+
   @ApiPropertyOptional({
     description: 'Full name of the user',
     example: 'John Doe',
@@ -127,14 +136,6 @@ export class UpdateNexusUserDto {
   @IsString()
   @IsOptional()
   twitter: string;
-
-  // @ApiPropertyOptional({
-  //   description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
-  //   example: '9b1qk3ld...93akjsf',
-  // })
-  // @IsString()
-  // @IsOptional()
-  // address: string;
 
   @ApiPropertyOptional({
     description: 'User ID, derived from user.toBase58()',
