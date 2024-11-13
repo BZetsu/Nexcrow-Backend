@@ -75,6 +75,9 @@ export class NexusUser implements INexusUser {
 
   @Prop()
   website?: string;
+
+  @Prop()
+  email: string;
 }
 
 export const nexusUserSchema = SchemaFactory.createForClass(NexusUser);

@@ -1,6 +1,7 @@
 import { Document } from 'mongoose';
 
 export interface INexusUser {
+  email: string;
   name: string;
   image: string;
   category: string;

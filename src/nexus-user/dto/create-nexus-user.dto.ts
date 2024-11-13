@@ -1,5 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsArray, IsOptional, IsNotEmpty, IsUrl, IsNumberString } from 'class-validator';
+import {
+  IsString,
+  IsArray,
+  IsOptional,
+  IsNotEmpty,
+  IsUrl,
+  IsNumberString,
+  IsEmail,
+} from 'class-validator';
+import { ToLowerCase } from 'src/common/decorators/util.decorator';
 
 export class CreateNexusUserDto {
   @ApiProperty({
@@ -143,6 +152,16 @@ export class CreateNexusUserDto {
   @IsString()
   @IsNotEmpty()
   userId: string;
+
+  @ApiPropertyOptional({
+    description: 'Email of the user',
+    example: 'orjim@gmail.com',
+  })
+  @IsOptional()
+  @IsString()
+  @IsEmail()
+  @ToLowerCase()
+  email?: string;
 
   // @ApiPropertyOptional({
   //   description: 'LinkedIn profile URL',

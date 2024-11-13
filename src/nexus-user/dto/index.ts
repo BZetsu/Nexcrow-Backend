@@ -1,5 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsArray, IsOptional, IsNotEmpty, IsUrl, IsNumberString } from 'class-validator';
+import {
+  IsString,
+  IsArray,
+  IsOptional,
+  IsNotEmpty,
+  IsUrl,
+  IsNumberString,
+  IsEmail,
+} from 'class-validator';
+import { ToLowerCase } from 'src/common/decorators/util.decorator';
 
 export class NexusUserDto {
   @ApiProperty({
@@ -177,4 +186,14 @@ export class NexusUserDto {
   @IsUrl()
   @IsOptional()
   website?: string;
+
+  @ApiPropertyOptional({
+    description: 'Email of the user',
+    example: 'orjim@gmail.com',
+  })
+  @IsOptional()
+  @IsString()
+  @IsEmail()
+  @ToLowerCase()
+  email?: string;
 }
