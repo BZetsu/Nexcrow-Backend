@@ -34,7 +34,7 @@ export class NexusUser implements INexusUser {
   @Prop()
   profileOverview: string;
 
-  @Prop({ required: true })
+  @Prop()
   others: string;
 
   @Prop()
@@ -55,7 +55,7 @@ export class NexusUser implements INexusUser {
   @Prop({ default: null })
   country: string;
 
-  @Prop({ required: true })
+  @Prop({ default: null })
   twitter?: string;
 
   @Prop({ required: true })
