@@ -70,12 +70,12 @@ export class CreateNexusUserDto {
   // @IsNotEmpty()
   // profileOverview: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: 'Additional information about the user',
     example: 'Available for contract work',
   })
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   others: string;
 
   // @ApiProperty({
