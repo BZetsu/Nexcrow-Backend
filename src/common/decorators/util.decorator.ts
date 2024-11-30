@@ -1,5 +1,10 @@
 import { Transform } from 'class-transformer';
 import { BadRequestException } from '@nestjs/common';
+import { ValidationOptions, ValidationArguments } from 'class-validator';
+import { registerDecorator } from 'class-validator';
+import { promisify } from 'util';
+import disposableDomains from 'disposable-email-domains';
+import dns from 'dns';
 
 export function ConvertToInt() {
   return Transform(({ value }) => {
@@ -33,4 +38,40 @@ export function ToLowerCase() {
 
 export function Trim() {
   return Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
+}
+
+export function IsValidEmail(validationOptions?: ValidationOptions) {
+  const resolveMxAsync = promisify(dns.resolveMx);
+  return function (object: Object, propertyName: string) {
+    registerDecorator({
+      name: 'isValidEmail',
+      target: object.constructor,
+      propertyName: propertyName,
+      options: validationOptions,
+      validator: {
+        async validate(email: any, args: ValidationArguments) {
+          if (typeof email !== 'string') return false;
+
+          const domain = email.split('@')[1];
+          if (!domain) return false;
+
+          // Check if the domain is disposable
+          if (disposableDomains.includes(domain)) {
+            return false;
+          }
+
+          // Check MX records for the domain
+          try {
+            const addresses = await resolveMxAsync(domain);
+            return addresses.length > 0;
+          } catch (err) {
+            return false;
+          }
+        },
+        defaultMessage(args: ValidationArguments) {
+          return 'Invalid email address. Either the domain is disposable or has no valid DNS records.';
+        },
+      },
+    });
+  };
 }
