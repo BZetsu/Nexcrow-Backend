@@ -47,7 +47,7 @@ import { NexusUserModule } from './nexus-user/nexus-user.module';
         },
       }),
     }),
-    // AuthModule,
+    AuthModule,
     MailModule,
     // UserModule,
     BucketModule,

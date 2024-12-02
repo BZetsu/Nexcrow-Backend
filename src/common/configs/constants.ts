@@ -51,6 +51,9 @@ export const NODE_ENV = process.env.NODE_ENV || 'development';
 export const BASE_URL = process.env.BASE_URL || `http://locahost:${PORT}`;
 export const FRONTEND_URL = process.env.FRONTEND_URL || 'https://nexus.com';
 
+export const TWITTER_CONSUMER_KEY = process.env.TWITTER_CONSUMER_KEY || 'xxxx';
+export const TWITTER_CONSUMER_SECRET = process.env.TWITTER_CONSUMER_SECRET || 'xxxx';
+
 export const MESSAGES = {
   FETCHED: 'Resource retrieved successfully',
   UPDATED: 'Resource updated successfully',
