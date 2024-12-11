@@ -91,4 +91,5 @@ export const MESSAGES = {
   WELCOME_V1: 'Welcome to Version 1',
   COMING_SOON:
     'The service you requested is currently in development. We will notify you once it is available for use',
+  TOO_MANY_REQUESTS: 'Too many requests. Try again later',
 };
