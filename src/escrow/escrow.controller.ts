@@ -26,7 +26,7 @@ import {
 } from '@nestjs/swagger';
 import { InitEscrowDto, SubmitEscrowMaterialsDto, UpdateEscrowDto } from './dto/update-escrow.dto';
 import { throwError } from 'rxjs';
-import { FilterEscrowDto } from './dto/filter-escrow.dto';
+import { FilterEscrowDto, FilterEscrowWithPaginationDto } from './dto/filter-escrow.dto';
 import { FreelancerService } from './freelancer.service';
 import { CreateFreelancerDto } from './dto/create-freelancer.dto';
 
@@ -102,7 +102,7 @@ export class EscrowController {
 
   @Get()
   @ApiOperation({ summary: 'Search through all escrows with pagination' })
-  async findAll(@Query() filter: FilterEscrowDto) {
+  async findAll(@Query() filter: FilterEscrowWithPaginationDto) {
     return await this.escrowService.findAll(filter);
   }
 

@@ -14,11 +14,14 @@ export class GenericService<T extends Document> {
     return result;
   }
 
-  async findAll(filter: FilterQuery<T>, pagination?: { page: number; size: number }) {
-    const { page = 1, size = 10 } = pagination || {};
+  async findAll(filter: FilterQuery<T>) {
+    const page = filter.pagination_page ?? 1;
+    const size = filter.pagination_size ?? 10;
 
-    const data = await this.model.paginate(filter, { limit: size, page: page });
-    return data;
+    delete filter.pagination_page;
+    delete filter.pagination_size;
+
+    return await this.model.paginate(filter, { limit: size, page: page });
   }
 
   async findAllNoPagination(filter: FilterQuery<T>) {

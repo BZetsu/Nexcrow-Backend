@@ -24,7 +24,7 @@ import {
 } from '@nestjs/swagger';
 import { MESSAGES } from '../common/configs';
 import { FilterEscrowDto } from 'src/escrow/dto/filter-escrow.dto';
-import { FilterNexusUserDto } from './dto/filter-nexus-user.dto';
+import { FilterNexusUserDto, FilterNexusUserWithPaginationDto } from './dto/filter-nexus-user.dto';
 
 @Controller('nexus-user')
 @ApiTags('Nexus User')
@@ -57,7 +57,7 @@ export class NexusUserController {
 
   @Get()
   @ApiOperation({ summary: 'Search through all Nexus users with pagination' })
-  async findAll(@Query() filter: FilterNexusUserDto) {
+  async findAll(@Query() filter: FilterNexusUserWithPaginationDto) {
     console.log(filter);
     return await this.nexusUserService.findAll(filter);
   }

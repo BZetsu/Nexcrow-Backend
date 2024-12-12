@@ -88,33 +88,12 @@ export class FilterEscrowDto {
 }
 
 export class FilterEscrowWithPaginationDto extends PartialType(FilterEscrowDto) {
-  @ApiProperty({
-    description: 'Escrow unique identifier.',
-    type: String,
-    format: 'ObjectId',
-    example: '60d0fe4f5311236168a109ca', // example ObjectId
-    required: false,
-  })
-  @IsOptional()
-  @IsMongoId()
-  _id: string;
-
-  @ApiProperty({
-    description: 'Number of objects you want returned per page',
-    type: Number,
-    required: false,
-    default: 10,
-  })
-  @ConvertToInt() // Because by default any value passed through query is a string, we need to convert it back to a number.
+  @ApiPropertyOptional({ description: 'Number of objects per page', type: Number, default: 10 })
+  @ConvertToInt()
   @Min(1)
   pagination_size: number = 10;
 
-  @ApiProperty({
-    description: 'Page you want to be at. Its self explanatory',
-    type: Number,
-    required: false,
-    default: 1,
-  })
+  @ApiPropertyOptional({ description: 'Page number', type: Number, default: 1 })
   @ConvertToInt()
   @Min(1)
   pagination_page: number = 1;
