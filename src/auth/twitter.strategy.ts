@@ -9,7 +9,7 @@ export class TwitterStrategy extends PassportStrategy(Strategy, 'twitter') {
     super({
       consumerKey: TWITTER_CONSUMER_KEY,
       consumerSecret: TWITTER_CONSUMER_SECRET,
-      callbackURL: `https://q2qm7dd4-5000.uks1.devtunnels.ms/api/v1/auth/twitter/callback`,
+      callbackURL: `https://new-nexus-platform-backend.onrender.com/api/v1/auth/twitter/callback`,
     });
   }
 
