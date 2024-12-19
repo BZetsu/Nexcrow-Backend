@@ -23,6 +23,8 @@ export interface INexusUser {
   discordId?: string;
   telegramId?: string;
   website?: string;
+
+  isTwitterVerified: boolean;
 }
 
 export interface INexusUserDocument extends INexusUser, Document {}

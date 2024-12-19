@@ -90,6 +90,15 @@ export class FilterNexusUserDto {
   @IsEmail()
   @ToLowerCase()
   email?: string;
+
+  @ApiPropertyOptional({
+    description: 'Twitter handle of the user',
+    example: '@john_doe',
+  })
+  @IsString()
+  @ToLowerCase()
+  @IsOptional()
+  twitter: string;
 }
 
 export class FilterNexusUserWithPaginationDto extends FilterNexusUserDto {

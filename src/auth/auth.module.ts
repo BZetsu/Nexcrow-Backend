@@ -9,9 +9,11 @@ import { ConfigService } from '@nestjs/config';
 import { UserModule } from 'src/user/user.module';
 import { MailModule } from 'src/mail/mail.module';
 import { TwitterStrategy } from './twitter.strategy';
+import { NexusUserModule } from 'src/nexus-user/nexus-user.module';
 
 @Module({
   imports: [
+    NexusUserModule,
     MailModule,
     UserModule,
     PassportModule.register({ session: true }),

@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   Logger,
+  NotFoundException,
   Param,
   Post,
   Req,
@@ -31,16 +32,18 @@ import bcrypt from 'bcrypt';
 import { BucketService } from 'src/bucket/bucket.service';
 import { FRONTEND_URL } from 'src/common/configs';
 import { AuthGuard } from '@nestjs/passport';
+import { NexusUserService } from 'src/nexus-user/nexus-user.service';
 
 @Controller('auth')
 @ApiTags('Auth')
 // @SwaggerResponses()
 export class AuthController {
   constructor(
-    private authService: AuthService,
-    private readonly userService: UserService,
-    private readonly jwtService: JwtService,
-    private readonly bucketService: BucketService,
+    // private authService: AuthService,
+    // private readonly userService: UserService,
+    // private readonly jwtService: JwtService,
+    // private readonly bucketService: BucketService,
+    private readonly nexusUserService: NexusUserService,
   ) {}
 
   @Get('twitter')
@@ -53,11 +56,25 @@ export class AuthController {
   @UseGuards(AuthGuard('twitter'))
   async twitterLoginCallback(@Req() req) {
     // Handles the callback from Twitter
-    const user = req.user;
-    return {
-      message: 'Twitter authentication successful',
-      data: user,
-    };
+    const user = req?.user;
+    const twitterUsername: string = user?.username;
+
+    const existingUser = await this.nexusUserService.findOne({
+      twitter: twitterUsername.toLowerCase(),
+    });
+    if (existingUser) {
+      existingUser.isTwitterVerified = true;
+      await existingUser.save();
+
+      return {
+        message: 'Twitter authentication successful',
+        data: user,
+      };
+    }
+
+    throw new NotFoundException(
+      'User account does not exist. Ensure you filled the Twitter field on your profile',
+    );
   }
 
   // @Post('register')

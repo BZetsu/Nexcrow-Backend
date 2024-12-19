@@ -134,6 +134,7 @@ export class CreateNexusUserDto {
     example: '@john_doe',
   })
   @IsString()
+  @ToLowerCase()
   @IsOptional()
   twitter?: string;
 

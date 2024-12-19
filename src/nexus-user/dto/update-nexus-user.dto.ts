@@ -10,6 +10,7 @@ export class UpdateNexusUserDto implements INexusUser {
   // })
   // @IsString()
   // @IsOptional()
+  isTwitterVerified: boolean = undefined;
   address: string = undefined;
 
   @ApiPropertyOptional({
@@ -145,6 +146,7 @@ export class UpdateNexusUserDto implements INexusUser {
     example: '@john_doe',
   })
   @IsString()
+  @ToLowerCase()
   @IsOptional()
   twitter: string;
 

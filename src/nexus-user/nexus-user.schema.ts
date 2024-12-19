@@ -58,6 +58,9 @@ export class NexusUser implements INexusUser {
   @Prop({ default: null })
   twitter?: string;
 
+  @Prop({ default: false })
+  isTwitterVerified: boolean;
+
   @Prop({ required: true })
   address: string; // From anchorWallet.publicKey.toBase58()
 
