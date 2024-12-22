@@ -8,5 +8,6 @@ import { MongooseModule } from '@nestjs/mongoose';
   imports: [MongooseModule.forFeature([{ name: NexusUser.name, schema: nexusUserSchema }])],
   controllers: [NexusUserController],
   providers: [NexusUserService],
+  exports: [NexusUserService],
 })
 export class NexusUserModule {}
