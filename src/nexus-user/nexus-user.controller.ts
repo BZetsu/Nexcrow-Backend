@@ -43,6 +43,11 @@ export class NexusUserController {
     });
     if (isDuplicate) throw new ConflictException('Anchor wallet address already exists');
 
+    const isTwitterDuplicate = await this.nexusUserService.findOne({
+      twitter: createNexusUserDto.twitter,
+    });
+    if (isTwitterDuplicate) throw new ConflictException('Twitter username already exists');
+
     return this.nexusUserService.create(createNexusUserDto);
   }
 

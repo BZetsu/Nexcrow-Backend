@@ -66,10 +66,11 @@ export class AuthController {
       existingUser.isTwitterVerified = true;
       await existingUser.save();
 
-      return {
-        message: 'Twitter authentication successful',
-        data: user,
-      };
+      // return {
+      //   message: 'Twitter authentication successful',
+      //   data: user,
+      // };
+      req.redirect(`https://nexus-escrow-new.vercel.app/profile`);
     }
 
     throw new NotFoundException(
