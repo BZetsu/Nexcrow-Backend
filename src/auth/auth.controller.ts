@@ -54,7 +54,7 @@ export class AuthController {
 
   @Get('twitter/callback')
   @UseGuards(AuthGuard('twitter'))
-  async twitterLoginCallback(@Req() req) {
+  async twitterLoginCallback(@Req() req, @Res() res: Response) {
     // Handles the callback from Twitter
     const user = req?.user;
     const twitterUsername: string = user?.username;
@@ -70,12 +70,15 @@ export class AuthController {
       //   message: 'Twitter authentication successful',
       //   data: user,
       // };
-      req.redirect(`https://nexus-escrow-new.vercel.app/profile`);
+      return res.redirect(`https://nexus-escrow-new.vercel.app/profile`);
     }
 
-    throw new NotFoundException(
-      'User account does not exist. Ensure you filled the Twitter field on your profile',
+    return res.redirect(
+      `https://nexus-escrow-new.vercel.app/profile?twitter=${twitterUsername}&new=true`,
     );
+    // throw new NotFoundException(
+    //   'User account does not exist. Ensure you filled the Twitter field on your profile',
+    // );
   }
 
   // @Post('register')
