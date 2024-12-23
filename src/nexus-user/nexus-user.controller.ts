@@ -68,11 +68,21 @@ export class NexusUserController {
 
   @Patch('/:address')
   @ApiOperation({ summary: 'Update a Nexus user' })
-  async updateUser(@Param('address') address: string, @Body() updateNexusUser: UpdateNexusUserDto) {
+  async updateUser(
+    @Param('address') address: string,
+    @Body() updateNexusUserDto: UpdateNexusUserDto,
+  ) {
     const data = await this.nexusUserService.findOne({ address });
     if (!data) throw new NotFoundException('Nexus user not found');
 
-    return await this.nexusUserService.update(data.id, updateNexusUser);
+    if (updateNexusUserDto.twitter) {
+      const isTwitterDuplicate = await this.nexusUserService.findOne({
+        twitter: updateNexusUserDto.twitter,
+      });
+      if (isTwitterDuplicate) throw new ConflictException('Twitter username already exists');
+    }
+
+    return await this.nexusUserService.update(data.id, updateNexusUserDto);
   }
 
   @Delete('close/:address')
