@@ -13,16 +13,16 @@ import { INexusUser } from './nexus-user.interface';
   },
 })
 export class NexusUser implements INexusUser {
-  @Prop({ required: true })
+  @Prop({ default: null })
   name: string;
 
-  @Prop({ required: true })
+  @Prop({ default: null })
   image: string;
 
   @Prop()
   category: string;
 
-  @Prop({ required: true, type: [String] })
+  @Prop({ default: null, type: [String] })
   roles: string[];
 
   @Prop()
@@ -61,10 +61,10 @@ export class NexusUser implements INexusUser {
   @Prop({ default: false })
   isTwitterVerified: boolean;
 
-  @Prop({ required: true })
+  @Prop({ default: null })
   address: string; // From anchorWallet.publicKey.toBase58()
 
-  @Prop({ required: true })
+  @Prop({ default: null })
   userId: string; // From user.toBase58()
 
   @Prop()
