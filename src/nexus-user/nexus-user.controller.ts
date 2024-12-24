@@ -73,7 +73,8 @@ export class NexusUserController {
     @Body() updateNexusUserDto: UpdateNexusUserDto,
   ) {
     const data = await this.nexusUserService.findOne({ address });
-    if (!data) throw new NotFoundException('Nexus user not found');
+    // if (!data) throw new NotFoundException('Nexus user not found');
+    if (!data) return await this.nexusUserService.create({ address, ...updateNexusUserDto });
 
     if (updateNexusUserDto.twitter) {
       const isTwitterDuplicate = await this.nexusUserService.findOne({
