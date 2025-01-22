@@ -5,21 +5,22 @@ import { AuthModule } from './auth/auth.module';
 import { BucketModule } from './bucket/bucket.module';
 import { CommonModule } from './common/common.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { CronService } from './common/providers/cron.service';
 import { EscrowModule } from './escrow/escrow.module';
 import { Logger, Module } from '@nestjs/common';
 import { MailModule } from './mail/mail.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { NexusUserModule } from './nexus-user/nexus-user.module';
+import { NotificationModule } from './notification/notification.module';
 import { paginatePlugin, searchPlugin } from './common/db-plugins';
 import { ScheduleModule } from '@nestjs/schedule';
-import { UserModule } from './user/user.module';
+// import { UserModule } from './user/user.module';
 import {
   appConfig,
   cloudinaryConfig,
   databaseConfig,
   mailConfig,
 } from './common/configs/constants';
-import { CronService } from './common/providers/cron.service';
 
 // import { CacheInterceptor, CacheModule } from '@nestjs/cache-manager';
 // import { APP_INTERCEPTOR } from '@nestjs/core';
@@ -56,6 +57,7 @@ import { CronService } from './common/providers/cron.service';
     EscrowModule,
     NexusUserModule,
     ScheduleModule.forRoot(),
+    NotificationModule,
   ],
   controllers: [AppController],
   providers: [
