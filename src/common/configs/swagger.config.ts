@@ -6,8 +6,15 @@ export function setupSwagger(app: INestApplication): void {
     .setTitle('Nexus')
     .setDescription('Nexus Nest.js app with cookie auth implemented.')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('docs', app, document);
+  SwaggerModule.setup('docs', app, document, {
+    swaggerOptions: {
+      persistAuthorization: true,
+      docExpansion: 'none', // Collapse everything by default
+      // defaultModelsExpandDepth: -1, // Remove models (schemas) by default
+    },
+  });
 }

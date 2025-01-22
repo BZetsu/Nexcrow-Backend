@@ -14,7 +14,7 @@ import { NexusUserModule } from './nexus-user/nexus-user.module';
 import { NotificationModule } from './notification/notification.module';
 import { paginatePlugin, searchPlugin } from './common/db-plugins';
 import { ScheduleModule } from '@nestjs/schedule';
-// import { UserModule } from './user/user.module';
+import { UserModule } from './user/user.module';
 import {
   appConfig,
   cloudinaryConfig,
@@ -52,7 +52,7 @@ import {
     }),
     AuthModule,
     MailModule,
-    // UserModule,
+    UserModule,
     BucketModule,
     EscrowModule,
     NexusUserModule,

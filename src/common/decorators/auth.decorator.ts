@@ -28,7 +28,7 @@ export function Auth(roles: Roles[] = [], type?: UserType): MethodDecorator {
       description: 'Unauthorized',
     }),
     ApiForbiddenResponse({ description: 'forbidden' }),
-    ApiBearerAuth('jwt'),
+    ApiBearerAuth(),
   );
 }
 
