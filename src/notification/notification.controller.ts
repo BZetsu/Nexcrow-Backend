@@ -11,8 +11,9 @@ import {
   ApiInternalServerErrorResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
-import { Auth } from 'src/common/decorators/auth.decorator';
+import { Auth, CurrentUser } from 'src/common/decorators/auth.decorator';
 import { UniqueIdDTO } from 'src/common/dtos/unique_id.dto';
+import { IUserDocument } from 'src/user/user.interface';
 
 @Controller('notification')
 @ApiTags('Notification')
@@ -26,7 +27,11 @@ export class NotificationController {
   @Post()
   @ApiOperation({ summary: 'Create a new notification' })
   @Auth()
-  async create(@Body() createNotificationDto: CreateNotificationDto) {
+  async create(
+    @Body() createNotificationDto: CreateNotificationDto,
+    @CurrentUser() auth: IUserDocument,
+  ) {
+    createNotificationDto.sender = auth.id;
     return await this.notificationService.create(createNotificationDto);
   }
 
