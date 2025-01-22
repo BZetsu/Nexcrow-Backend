@@ -1,11 +1,11 @@
 import { Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { IUserDocument } from 'src/user/user.interface';
 import { IDecodedToken } from './auth.interface';
-import { UserService } from 'src/user/user.service';
 import { MailService } from 'src/mail/mail.service';
 import { ConfigService } from '@nestjs/config';
 import { RegisterDTO } from './dto';
+import { IUserDocument } from 'src/user/user.interface';
+import { UserService } from 'src/user/user.service';
 
 @Injectable()
 export class AuthService {
@@ -22,7 +22,7 @@ export class AuthService {
 
     const mailSent = await this.mailService.sendMailVerificationEmail(
       data.email,
-      `${data.firstName} ${data.lastName}`,
+      `${data.firstName}`,
       `${this.config.get('app.baseURL')}/${this.config.get('app.apiPrefix')}/auth/verify-email/${verificationToken}`,
     );
     if (!mailSent) {
@@ -50,7 +50,7 @@ export class AuthService {
     const verificationToken = await this.jwtService.signAsync({ sub: data.id });
     const mailSent = await this.mailService.sendForgotPasswordMail(
       data.email,
-      `${data.firstName} ${data.lastName}`,
+      `${data.firstName}`,
       `${this.config.get('app.baseURL')}/${this.config.get('app.apiPrefix')}/auth/reset-password/${verificationToken}`,
     );
     if (!mailSent)
