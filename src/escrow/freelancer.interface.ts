@@ -14,6 +14,9 @@ export interface IFreelancer {
   status: string;
   deadline: number;
   timeZone: string;
+
+  checked: boolean;
+  signature: string;
 }
 
 export interface IFreelancerDocument extends IFreelancer, Document {}

@@ -4,6 +4,8 @@ import { INexusUser } from '../nexus-user.interface';
 import { ToLowerCase } from 'src/common/decorators/util.decorator';
 
 export class UpdateNexusUserDto implements INexusUser {
+  checked: boolean = undefined;
+  signature: string = undefined;
   // @ApiPropertyOptional({
   //   description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
   //   example: '9b1qk3ld...93akjsf',

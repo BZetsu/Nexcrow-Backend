@@ -25,6 +25,9 @@ export interface INexusUser {
   website?: string;
 
   isTwitterVerified: boolean;
+
+  checked: boolean;
+  signature: string;
 }
 
 export interface INexusUserDocument extends INexusUser, Document {}

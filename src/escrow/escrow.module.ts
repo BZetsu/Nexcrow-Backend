@@ -16,5 +16,6 @@ import { FreelancerController } from './freelancer.controller';
   ],
   controllers: [EscrowController, FreelancerController],
   providers: [EscrowService, FreelancerService],
+  exports: [EscrowService, FreelancerService],
 })
 export class EscrowModule {}

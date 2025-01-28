@@ -110,6 +110,22 @@ export class FilterFreelancerDto {
   @IsString()
   @IsOptional()
   timeZone: string;
+
+  @ApiPropertyOptional({
+    description: 'Indicates whether the freelancer has been checked',
+    example: false,
+  })
+  @IsBoolean()
+  @IsOptional()
+  checked: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Signature of the freelancer',
+    example: '',
+  })
+  @IsString()
+  @IsOptional()
+  signature?: string;
 }
 
 export class FilterFreelancerWithPaginationDto extends PartialType(FilterFreelancerDto) {

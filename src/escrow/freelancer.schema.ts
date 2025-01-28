@@ -51,6 +51,12 @@ export class Freelancer implements IFreelancer {
 
   @Prop({ default: null })
   timeZone: string;
+
+  @Prop()
+  checked: boolean;
+
+  @Prop()
+  signature: string;
 }
 
 export const freelancerSchema = SchemaFactory.createForClass(Freelancer);

@@ -99,6 +99,22 @@ export class FilterNexusUserDto {
   @ToLowerCase()
   @IsOptional()
   twitter: string;
+
+  @ApiPropertyOptional({
+    description: 'Indicates if the user is checked',
+    example: 'true',
+  })
+  @IsString()
+  @IsOptional()
+  checked: string;
+
+  @ApiPropertyOptional({
+    description: 'Signature of the user',
+    example: 'John Doe',
+  })
+  @IsString()
+  @IsOptional()
+  signature: string;
 }
 
 export class FilterNexusUserWithPaginationDto extends FilterNexusUserDto {

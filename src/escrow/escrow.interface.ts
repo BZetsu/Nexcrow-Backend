@@ -11,6 +11,9 @@ export interface IEscrow {
   freelancerAddress?: string; // from freelancerApply
   private?: boolean; // boolean, will be added later
   submission: string;
+
+  checked: boolean;
+  signature: string;
 }
 
 export interface IEscrowDocument extends IEscrow, Document {}

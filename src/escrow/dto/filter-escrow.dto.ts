@@ -85,6 +85,22 @@ export class FilterEscrowDto {
   @IsString()
   @IsOptional()
   submission: string;
+
+  @ApiPropertyOptional({
+    description: 'Indicates whether the escrow has been checked',
+    example: true,
+  })
+  @IsBoolean()
+  @IsOptional()
+  checked: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Signature for the escrow',
+    example: '3045022100c1e...',
+  })
+  @IsString()
+  @IsOptional()
+  signature: string;
 }
 
 export class FilterEscrowWithPaginationDto extends PartialType(FilterEscrowDto) {

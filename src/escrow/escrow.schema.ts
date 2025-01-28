@@ -42,6 +42,12 @@ export class Escrow implements IEscrow {
 
   @Prop({ default: null })
   submission: string;
+
+  @Prop()
+  checked: boolean;
+
+  @Prop()
+  signature: string;
 }
 
 export const escrowSchema = SchemaFactory.createForClass(Escrow);
