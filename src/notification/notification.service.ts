@@ -14,16 +14,17 @@ export class NotificationService extends GenericService<INotificationDocument> {
     super(notificationModel);
   }
 
-  async watchTableChanges(res: Response, changeStream: any) {
+  async watchTableChanges(res: Response, changeStream: any, userId: string) {
     console.log('Watching notification model updates');
-    const data = JSON.stringify({ message: 'Hello, World! ' + Date.now() });
+    // const data = JSON.stringify({ message: 'Hello, World! ' + Date.now() });
 
     // Listen for specific events
     changeStream.on('change', (change) => {
       switch (change.operationType) {
         case 'insert':
           // console.log('Document inserted:', change.fullDocument);
-          res.write(`data: ${JSON.stringify(change.fullDocument)}\n\n`);
+          if (change.fullDocument.recipient === userId)
+            res.write(`data: ${JSON.stringify(change.fullDocument)}\n\n`);
           break;
         // case 'update':
         //   res.write(`data: ${data}\n\n`);

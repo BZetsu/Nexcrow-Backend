@@ -69,7 +69,7 @@ export class NotificationController {
     res.write(`data: Connection established\n\n`);
 
     const changeStream = this.notificationModel.watch();
-    this.notificationService.watchTableChanges(res, changeStream);
+    this.notificationService.watchTableChanges(res, changeStream, user.id);
 
     req.on('close', () => {
       changeStream.close();
