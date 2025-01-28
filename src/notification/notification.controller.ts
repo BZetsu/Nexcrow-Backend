@@ -18,6 +18,7 @@ import {
   ApiInternalServerErrorResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
+import { NexusUserService } from 'src/nexus-user/nexus-user.service';
 
 @Controller('notification')
 @ApiTags('Notification')
@@ -30,6 +31,7 @@ export class NotificationController {
     private readonly notificationService: NotificationService,
     @InjectModel(Notification.name)
     private readonly notificationModel: Model<INotificationDocument>,
+    private readonly nexusUserService: NexusUserService,
   ) {}
 
   @Post()
@@ -49,9 +51,17 @@ export class NotificationController {
     return await this.notificationService.findAll(filter);
   }
 
-  @Get('/events')
+  @Get('/events/:address')
   @ApiOperation({ summary: 'Stream events to the client' })
-  async streamEvents(@Req() req: Request, @Res() res: Response) {
+  async streamEvents(@Req() req: Request, @Res() res: Response, @Param('address') address: string) {
+    const user = await this.nexusUserService.findOne({
+      address,
+    });
+    if (!user) {
+      res.status(404).send('User not found');
+      return;
+    }
+
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
