@@ -1,8 +1,15 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
-import { NotificationService } from './notification.service';
+import { Auth, CurrentUser } from 'src/common/decorators/auth.decorator';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
 import { CreateNotificationDto } from './dto/create-notification.dto';
-import { UpdateNotificationDto } from './dto/update-notification.dto';
 import { FilterNotificationWithPaginationDto } from './dto/filter-notification.dto';
+import { InjectModel } from '@nestjs/mongoose';
+import { INotificationDocument } from './notification.interface';
+import { IUserDocument } from 'src/user/user.interface';
+import { Model } from 'mongoose';
+import { Notification } from './notification.schema';
+import { NotificationService } from './notification.service';
+import { Request, Response } from 'express';
+import { UniqueIdDTO } from 'src/common/dtos/unique_id.dto';
 import {
   ApiTags,
   ApiOperation,
@@ -11,9 +18,6 @@ import {
   ApiInternalServerErrorResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
-import { Auth, CurrentUser } from 'src/common/decorators/auth.decorator';
-import { UniqueIdDTO } from 'src/common/dtos/unique_id.dto';
-import { IUserDocument } from 'src/user/user.interface';
 
 @Controller('notification')
 @ApiTags('Notification')
@@ -22,7 +26,11 @@ import { IUserDocument } from 'src/user/user.interface';
 @ApiInternalServerErrorResponse({ description: 'Internal Server Error' })
 @ApiUnauthorizedResponse({ description: 'Unauthorized' })
 export class NotificationController {
-  constructor(private readonly notificationService: NotificationService) {}
+  constructor(
+    private readonly notificationService: NotificationService,
+    @InjectModel(Notification.name)
+    private readonly notificationModel: Model<INotificationDocument>,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Create a new notification' })
@@ -39,6 +47,24 @@ export class NotificationController {
   @ApiOperation({ summary: 'Retrieve all notifications with pagination' })
   async findAll(@Query() filter: FilterNotificationWithPaginationDto) {
     return await this.notificationService.findAll(filter);
+  }
+
+  @Get('/events')
+  @ApiOperation({ summary: 'Stream events to the client' })
+  async streamEvents(@Req() req: Request, @Res() res: Response) {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+
+    res.write(`data: Connection established\n\n`);
+
+    const changeStream = this.notificationModel.watch();
+    this.notificationService.watchTableChanges(res, changeStream);
+
+    req.on('close', () => {
+      changeStream.close();
+      res.end();
+    });
   }
 
   @Get('/:id')
