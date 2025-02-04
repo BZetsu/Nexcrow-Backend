@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsBoolean, IsOptional, Min, IsMongoId } from 'class-validator';
+import { IsBoolean, IsOptional, Min, IsMongoId } from 'class-validator';
 import { ConvertToInt } from 'src/common/decorators/util.decorator';
 
 export class FilterNotificationDto {

@@ -5,7 +5,6 @@ import {
   Delete,
   Get,
   Logger,
-  NotFoundException,
   Param,
   Post,
   Req,
@@ -20,7 +19,6 @@ import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { LoginDTO, RegisterWithAvatarDTO } from './dto';
 import { Auth } from 'src/common/decorators/auth.decorator';
 import { Response } from 'express';
-import { clearCookieConfig, cookieConfig } from 'src/common/configs/cookie.config';
 import { UserService } from 'src/user/user.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { uploadImages } from 'src/common/configs/multer.config';

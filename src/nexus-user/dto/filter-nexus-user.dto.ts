@@ -1,14 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import {
-  IsString,
-  IsArray,
-  IsOptional,
-  IsNotEmpty,
-  IsUrl,
-  IsNumberString,
-  IsEmail,
-  Min,
-} from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsOptional, IsUrl, IsNumberString, IsEmail, Min } from 'class-validator';
 import { ConvertToInt, ToLowerCase } from 'src/common/decorators/util.decorator';
 
 export class FilterNexusUserDto {

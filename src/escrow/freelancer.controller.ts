@@ -1,17 +1,14 @@
 import {
   BadRequestException,
   Body,
-  ConflictException,
   Controller,
   Delete,
   Get,
   NotFoundException,
   Param,
-  Post,
   Patch,
   Query,
 } from '@nestjs/common';
-import { CreateFreelancerDto } from './dto/create-freelancer.dto';
 import { FreelancerService } from './freelancer.service';
 import { MESSAGES } from '../common/configs';
 import { SuccessResponseDTO } from 'src/common/dtos/response.dto';

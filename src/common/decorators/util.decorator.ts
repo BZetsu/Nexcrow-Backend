@@ -42,7 +42,7 @@ export function Trim() {
 
 export function IsValidEmail(validationOptions?: ValidationOptions) {
   const resolveMxAsync = promisify(dns.resolveMx);
-  return function (object: Object, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
       name: 'isValidEmail',
       target: object.constructor,

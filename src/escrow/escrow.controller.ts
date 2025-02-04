@@ -1,7 +1,6 @@
 import {
   BadRequestException,
   Body,
-  ConflictException,
   Controller,
   Delete,
   Get,
@@ -12,7 +11,6 @@ import {
   Query,
   ForbiddenException,
 } from '@nestjs/common';
-import { CreateEscrowDto } from './dto/create-escrow.dto';
 import { EscrowService } from './escrow.service';
 import { MESSAGES } from '../common/configs';
 import { SuccessResponseDTO } from 'src/common/dtos/response.dto';
@@ -25,8 +23,7 @@ import {
   ApiOperation,
 } from '@nestjs/swagger';
 import { InitEscrowDto, SubmitEscrowMaterialsDto, UpdateEscrowDto } from './dto/update-escrow.dto';
-import { throwError } from 'rxjs';
-import { FilterEscrowDto, FilterEscrowWithPaginationDto } from './dto/filter-escrow.dto';
+import { FilterEscrowWithPaginationDto } from './dto/filter-escrow.dto';
 import { FreelancerService } from './freelancer.service';
 import { CreateFreelancerDto } from './dto/create-freelancer.dto';
 

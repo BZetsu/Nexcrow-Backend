@@ -13,7 +13,6 @@ import {
 import { NexusUserService } from './nexus-user.service';
 import { CreateNexusUserDto } from './dto/create-nexus-user.dto';
 import { UpdateNexusUserDto } from './dto/update-nexus-user.dto';
-import { UniqueIdDTO } from '../common/dtos/unique_id.dto';
 import {
   ApiBadRequestResponse,
   ApiInternalServerErrorResponse,
@@ -23,8 +22,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { MESSAGES } from '../common/configs';
-import { FilterEscrowDto } from 'src/escrow/dto/filter-escrow.dto';
-import { FilterNexusUserDto, FilterNexusUserWithPaginationDto } from './dto/filter-nexus-user.dto';
+import { FilterNexusUserWithPaginationDto } from './dto/filter-nexus-user.dto';
 
 @Controller('nexus-user')
 @ApiTags('Nexus User')

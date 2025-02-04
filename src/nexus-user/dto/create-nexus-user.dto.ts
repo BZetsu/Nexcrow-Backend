@@ -1,14 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsValidEmail, ToLowerCase } from 'src/common/decorators/util.decorator';
-import {
-  IsString,
-  IsArray,
-  IsOptional,
-  IsNotEmpty,
-  IsUrl,
-  IsNumberString,
-  IsEmail,
-} from 'class-validator';
+import { ToLowerCase } from 'src/common/decorators/util.decorator';
+import { IsString, IsOptional, IsNotEmpty, IsUrl, IsEmail } from 'class-validator';
 
 export class CreateNexusUserDto {
   @ApiProperty({

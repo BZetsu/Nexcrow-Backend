@@ -1,14 +1,5 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
-import {
-  IsBoolean,
-  IsOptional,
-  IsString,
-  IsNumber,
-  IsMongoId,
-  Min,
-  IsNumberString,
-  IsNotEmpty,
-} from 'class-validator';
+import { IsBoolean, IsOptional, IsString, IsMongoId, Min, IsNumberString } from 'class-validator';
 import { ConvertToInt, isValidBigInt } from 'src/common/decorators/util.decorator';
 
 export class FilterFreelancerDto {

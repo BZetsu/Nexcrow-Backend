@@ -1,5 +1,5 @@
 import { Auth, CurrentUser } from 'src/common/decorators/auth.decorator';
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Query, Req, Res } from '@nestjs/common';
 import { CreateNotificationDto } from './dto/create-notification.dto';
 import { FilterNotificationWithPaginationDto } from './dto/filter-notification.dto';
 import { InjectModel } from '@nestjs/mongoose';

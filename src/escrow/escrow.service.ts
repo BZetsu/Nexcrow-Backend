@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { GenericService } from 'src/common/providers/generic.service';
 import { IEscrowDocument } from './escrow.interface';
 import { Escrow } from './escrow.schema';

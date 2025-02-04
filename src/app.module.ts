@@ -21,6 +21,7 @@ import {
   databaseConfig,
   mailConfig,
 } from './common/configs/constants';
+import { SignatureModule } from './signature/signature.module';
 
 // import { CacheInterceptor, CacheModule } from '@nestjs/cache-manager';
 // import { APP_INTERCEPTOR } from '@nestjs/core';
@@ -58,6 +59,7 @@ import {
     NexusUserModule,
     ScheduleModule.forRoot(),
     NotificationModule,
+    SignatureModule,
   ],
   controllers: [AppController],
   providers: [

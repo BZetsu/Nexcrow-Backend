@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-twitter';
-import { BASE_URL, TWITTER_CONSUMER_KEY, TWITTER_CONSUMER_SECRET } from 'src/common/configs';
+import { TWITTER_CONSUMER_KEY, TWITTER_CONSUMER_SECRET } from 'src/common/configs';
 
 @Injectable()
 export class TwitterStrategy extends PassportStrategy(Strategy, 'twitter') {
