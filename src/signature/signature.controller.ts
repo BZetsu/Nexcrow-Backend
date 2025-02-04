@@ -25,7 +25,7 @@ export class SignatureController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new signature' })
-  @Auth()
+  // @Auth()
   async create(@Body() createSignatureDto: CreateSignatureDto) {
     return await this.signatureService.create(createSignatureDto);
   }
@@ -44,14 +44,14 @@ export class SignatureController {
 
   @Patch('/:id')
   @ApiOperation({ summary: 'Update an existing signature' })
-  @Auth()
+  // @Auth()
   async update(@Param() uniqueIdDTO: UniqueIdDTO, @Body() updateSignatureDto: UpdateSignatureDto) {
     return await this.signatureService.update(uniqueIdDTO.id, updateSignatureDto);
   }
 
   @Delete('/:id')
   @ApiOperation({ summary: 'Delete a signature' })
-  @Auth()
+  // @Auth()
   async remove(@Param() uniqueIdDTO: UniqueIdDTO) {
     return await this.signatureService.remove(uniqueIdDTO.id);
   }
