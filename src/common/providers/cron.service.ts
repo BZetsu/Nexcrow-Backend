@@ -17,15 +17,12 @@ export class CronService {
     // this.nexusUserService.updateUsersCheckedFalseToTrue();
     // this.nexusUserService.deleteUsersWithCheckedFalse();
     // this.escrowService.updateEscrowStatus();
-
     // this.freelancerApplyService.getAllFreelancerApplyWithCheckedFalse();
     // this.freelancerApplyService.updateFreelancerApplyCheckedFalseToTrue();
     // this.freelancerApplyService.deleteFreelancerApplyWithCheckedFalse();
-
     // this.escrowService.updateEscrowCheckedFalseToTrue();
     // this.escrowService.deleteEscrowWithCheckedFalse();
     // this.escrowService.getAllEscrowWithCheckedFalse();
-
-    console.log('Running a task every 12 hours');
+    // console.log('Running a task every 12 hours');
   }
 }
