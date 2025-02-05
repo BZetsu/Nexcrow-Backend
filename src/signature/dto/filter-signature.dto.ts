@@ -11,6 +11,15 @@ export class FilterSignatureDto {
   @IsOptional()
   @IsString()
   address: string;
+
+  @ApiPropertyOptional({
+    description: 'Signature string',
+    type: String,
+    example: '0xabc123...',
+  })
+  @IsOptional()
+  @IsString()
+  signature: string;
 }
 
 export class FilterSignatureWithPaginationDto extends FilterSignatureDto {

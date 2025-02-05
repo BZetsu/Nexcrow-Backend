@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Query,
+  BadRequestException,
+} from '@nestjs/common';
 import { SignatureService } from './signature.service';
 import { CreateSignatureDto } from './dto/create-signature.dto';
 import { UpdateSignatureDto } from './dto/update-signature.dto';
@@ -11,7 +21,6 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
-import { Auth } from 'src/common/decorators/auth.decorator';
 import { UniqueIdDTO } from 'src/common/dtos/unique_id.dto';
 
 @Controller('signature')
@@ -27,6 +36,11 @@ export class SignatureController {
   @ApiOperation({ summary: 'Create a new signature' })
   // @Auth()
   async create(@Body() createSignatureDto: CreateSignatureDto) {
+    const isDuplicate = await this.signatureService.findOne({
+      signature: createSignatureDto.signature,
+    });
+    if (isDuplicate) throw new BadRequestException('Signature already exists');
+
     return await this.signatureService.create(createSignatureDto);
   }
 
