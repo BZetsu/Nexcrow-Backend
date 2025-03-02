@@ -87,6 +87,9 @@ export class NexusUser implements INexusUser {
 
   @Prop()
   signature: string;
+
+  @Prop({ default: 0 })
+  points: number;
 }
 
 export const nexusUserSchema = SchemaFactory.createForClass(NexusUser);

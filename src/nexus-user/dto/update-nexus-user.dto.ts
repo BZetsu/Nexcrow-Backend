@@ -1,11 +1,21 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsArray, IsOptional, IsUrl, IsNumberString, IsEmail } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsString,
+  IsArray,
+  IsOptional,
+  IsUrl,
+  IsNumberString,
+  IsEmail,
+  IsNumber,
+  IsNotEmpty,
+} from 'class-validator';
 import { INexusUser } from '../nexus-user.interface';
 import { ToLowerCase } from 'src/common/decorators/util.decorator';
 
 export class UpdateNexusUserDto implements INexusUser {
   checked: boolean = undefined;
   signature: string = undefined;
+  points: number = undefined;
   // @ApiPropertyOptional({
   //   description: 'Wallet address of the user, derived from anchorWallet.publicKey.toBase58()',
   //   example: '9b1qk3ld...93akjsf',
@@ -193,4 +203,14 @@ export class UpdateNexusUserDto implements INexusUser {
   @IsUrl()
   @IsOptional()
   website: string;
+}
+
+export class AddPointsDto {
+  @ApiProperty({
+    description: 'Points to be added to the user',
+    example: 100,
+  })
+  @IsNumber()
+  @IsNotEmpty()
+  points: number;
 }

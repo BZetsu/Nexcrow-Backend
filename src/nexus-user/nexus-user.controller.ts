@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { NexusUserService } from './nexus-user.service';
 import { CreateNexusUserDto } from './dto/create-nexus-user.dto';
-import { UpdateNexusUserDto } from './dto/update-nexus-user.dto';
+import { AddPointsDto, UpdateNexusUserDto } from './dto/update-nexus-user.dto';
 import {
   ApiBadRequestResponse,
   ApiInternalServerErrorResponse,
@@ -56,6 +56,20 @@ export class NexusUserController {
     if (!data) throw new NotFoundException('Nexus user not found');
 
     return data;
+  }
+
+  @Post('/add-points/:address')
+  @ApiOperation({ summary: 'Add points to user' })
+  async addPoints(@Param('address') address: string, @Body() body: AddPointsDto) {
+    const user = await this.nexusUserService.findOne({
+      address,
+    });
+    if (!user) throw new ConflictException('User with anchor wallet address does not exist');
+
+    user.points += body.points;
+    await user.save();
+
+    return user;
   }
 
   @Get()

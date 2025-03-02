@@ -28,6 +28,8 @@ export interface INexusUser {
 
   checked: boolean;
   signature: string;
+
+  points: number;
 }
 
 export interface INexusUserDocument extends INexusUser, Document {}

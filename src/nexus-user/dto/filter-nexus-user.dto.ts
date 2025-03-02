@@ -5,7 +5,6 @@ import { ConvertToInt, ToLowerCase } from 'src/common/decorators/util.decorator'
 export class FilterNexusUserDto {
   @ApiPropertyOptional({
     description: 'Full name of the user',
-    example: 'John Doe',
   })
   @IsString()
   @IsOptional()
@@ -13,7 +12,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Profile image URL of the user',
-    example: 'https://example.com/profile-image.jpg',
   })
   @IsString()
   @IsUrl()
@@ -22,7 +20,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Category the user belongs to',
-    example: 'Developer',
   })
   @IsString()
   @IsOptional()
@@ -41,7 +38,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Level of expertise of the user',
-    example: 'Senior',
   })
   @IsString()
   @IsOptional()
@@ -57,7 +53,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Website of the user',
-    example: 'https://johndoe.com',
   })
   @IsString()
   @IsUrl()
@@ -74,7 +69,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Email of the user',
-    example: 'orjim@gmail.com',
   })
   @IsOptional()
   @IsString()
@@ -84,7 +78,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Twitter handle of the user',
-    example: '@john_doe',
   })
   @IsString()
   @ToLowerCase()
@@ -93,7 +86,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Indicates if the user is checked',
-    example: 'true',
   })
   @IsString()
   @IsOptional()
@@ -101,7 +93,6 @@ export class FilterNexusUserDto {
 
   @ApiPropertyOptional({
     description: 'Signature of the user',
-    example: 'John Doe',
   })
   @IsString()
   @IsOptional()
