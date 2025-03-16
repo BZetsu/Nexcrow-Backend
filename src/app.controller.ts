@@ -17,7 +17,7 @@ export class AppController {
   @Post('submit')
   @ApiOperation({ summary: 'Testing reCAPTCHA' })
   async verifyRecaptcha(@Req() req: Request, @Res() res: Response) {
-    console.log(req.body);
+    // console.log(req.body);
     const token = req.body['g-recaptcha-response'];
     const body = req.body as any;
 
@@ -37,7 +37,7 @@ export class AppController {
       });
 
       const data = response.data;
-      console.log(data);
+      // console.log(data);
 
       if (data.success) {
         return res.send({
