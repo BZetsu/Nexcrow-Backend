@@ -1,9 +1,11 @@
 import archiver from 'archiver';
+import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
-import { Controller, Get, HttpException, HttpStatus, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, HttpStatus, Post, Req, Res } from '@nestjs/common';
+import { RECAPTCHA_PRIVATE_KEY } from './common/configs';
 import { Response } from 'express';
 
 @Controller()
@@ -11,6 +13,56 @@ import { Response } from 'express';
 export class AppController {
   private readonly logFolderPath: string = path.join(__dirname, '..', 'logs');
   constructor(private readonly appService: AppService) {}
+
+  @Post('submit')
+  @ApiOperation({ summary: 'Testing reCAPTCHA' })
+  async verifyRecaptcha(@Req() req: Request, @Res() res: Response) {
+    console.log(req.body);
+    const token = req.body['g-recaptcha-response'];
+    const body = req.body as any;
+
+    if (!token) {
+      throw new HttpException(
+        { success: false, message: 'No reCAPTCHA token provided' },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    try {
+      const response = await axios.post('https://www.google.com/recaptcha/api/siteverify', null, {
+        params: {
+          secret: RECAPTCHA_PRIVATE_KEY,
+          response: token,
+        },
+      });
+
+      const data = response.data;
+      console.log(data);
+
+      if (data.success) {
+        return res.send({
+          success: true,
+          message: 'reCAPTCHA verified successfully',
+          email: body?.email,
+        });
+      } else {
+        throw new HttpException(
+          {
+            success: false,
+            message: 'reCAPTCHA verification failed',
+            errors: data['error-codes'],
+            email: body?.email,
+          },
+          HttpStatus.BAD_REQUEST,
+        );
+      }
+    } catch (error) {
+      throw new HttpException(
+        { success: false, message: 'Internal server error' },
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+  }
 
   @Get()
   @ApiOperation({ summary: 'Default health check route' })

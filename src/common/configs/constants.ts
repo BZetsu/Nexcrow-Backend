@@ -54,6 +54,8 @@ export const FRONTEND_URL = process.env.FRONTEND_URL || 'https://nexus.com';
 export const TWITTER_CONSUMER_KEY = process.env.TWITTER_CONSUMER_KEY || 'xxxx';
 export const TWITTER_CONSUMER_SECRET = process.env.TWITTER_CONSUMER_SECRET || 'xxxx';
 
+export const RECAPTCHA_PRIVATE_KEY = process.env.RECAPTCHA_PRIVATE_KEY || 'xxx';
+
 export const MESSAGES = {
   FETCHED: 'Resource retrieved successfully',
   UPDATED: 'Resource updated successfully',
