@@ -115,7 +115,7 @@ export class AuthController {
   @Get('twitter/callback')
   @UseGuards(AuthGuard('twitter'))
   async twitterLoginCallback(@Req() req, @Res() res: Response) {
-    const nexusProfileUrl = 'http://www.nexcrow.io/profile';
+    const nexusProfileUrl = 'https://www.nexcrow.io/profile';
 
     // Handles the callback from Twitter
     const user = req?.user;
