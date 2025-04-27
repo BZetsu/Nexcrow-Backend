@@ -115,27 +115,31 @@ export class AuthController {
   @Get('twitter/callback')
   @UseGuards(AuthGuard('twitter'))
   async twitterLoginCallback(@Req() req, @Res() res: Response) {
+    const nexusProfileUrl = 'http://www.nexcrow.io/profile';
+
     // Handles the callback from Twitter
     const user = req?.user;
     const twitterUsername: string = user?.username;
 
+    const isUserNameTaken = await this.nexusUserService.findOne({
+      twitter: twitterUsername.toLowerCase(),
+      isTwitterVerified: true,
+    });
+    if (isUserNameTaken)
+      return res.redirect(`${nexusProfileUrl}?twitter=${twitterUsername}&new=false&taken=true`);
+
     const existingUser = await this.nexusUserService.findOne({
       twitter: twitterUsername.toLowerCase(),
+      isTwitterVerified: false,
     });
     if (existingUser) {
       existingUser.isTwitterVerified = true;
       await existingUser.save();
 
-      // return {
-      //   message: 'Twitter authentication successful',
-      //   data: user,
-      // };
-      return res.redirect(`https://nexus-escrow-new.vercel.app/profile`);
+      return res.redirect(nexusProfileUrl);
     }
 
-    return res.redirect(
-      `https://nexus-escrow-new.vercel.app/profile?twitter=${twitterUsername}&new=true`,
-    );
+    return res.redirect(`${nexusProfileUrl}?twitter=${twitterUsername}&new=true`);
     // throw new NotFoundException(
     //   'User account does not exist. Ensure you filled the Twitter field on your profile',
     // );
