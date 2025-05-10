@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IEscrow } from './escrow.interface';
+import { EscrowStatus, IEscrow } from './escrow.interface';
 
 @Schema({
   timestamps: true,
@@ -48,6 +48,9 @@ export class Escrow implements IEscrow {
 
   @Prop()
   signature: string;
+
+  @Prop({ default: EscrowStatus.Pending })
+  status: string;
 }
 
 export const escrowSchema = SchemaFactory.createForClass(Escrow);

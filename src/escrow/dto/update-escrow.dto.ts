@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsNotEmpty, IsOptional, IsString, IsNumber } from 'class-validator';
 import { isValidBigInt } from 'src/common/decorators/util.decorator';
+import { EscrowStatus } from '../escrow.interface';
 
 export class UpdateEscrowDto {
   // @ApiProperty({
@@ -166,6 +167,15 @@ export class InitEscrowDto {
   @IsString()
   @IsOptional()
   submission: string;
+
+  @ApiPropertyOptional({
+    description: 'Status of the escrow contract',
+    example: EscrowStatus.Pending,
+    enum: EscrowStatus,
+  })
+  @IsString()
+  @IsOptional()
+  status: string;
 }
 
 export class SubmitEscrowMaterialsDto {

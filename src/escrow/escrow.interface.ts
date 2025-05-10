@@ -14,6 +14,17 @@ export interface IEscrow {
 
   checked: boolean;
   signature: string;
+
+  status: string;
+}
+
+export enum EscrowStatus {
+  Expired = 'expired',
+  Terminated = 'terminated',
+  Disputed = 'disputed',
+  Pending = 'pending',
+  Done = 'done',
+  InProgress = 'in_progress',
 }
 
 export interface IEscrowDocument extends IEscrow, Document {}

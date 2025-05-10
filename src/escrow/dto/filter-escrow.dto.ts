@@ -1,11 +1,11 @@
 import { ApiPropertyOptional, PartialType } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString, Min } from 'class-validator';
+import { IsBooleanString, IsOptional, IsString, Min } from 'class-validator';
 import { ConvertToInt, isValidBigInt } from 'src/common/decorators/util.decorator';
+import { EscrowStatus } from '../escrow.interface';
 
 export class FilterEscrowDto {
   @ApiPropertyOptional({
     description: 'Name of the contact person for the escrow',
-    example: 'John Doe',
   })
   @IsString()
   @IsOptional()
@@ -14,7 +14,6 @@ export class FilterEscrowDto {
   @ApiPropertyOptional({
     type: 'string',
     description: 'Escrow deadline as a Unix timestamp (in seconds)',
-    example: '1672531199',
   })
   @IsString()
   @IsOptional()
@@ -23,7 +22,6 @@ export class FilterEscrowDto {
   @ApiPropertyOptional({
     type: 'string',
     description: 'Amount for the escrow (in BigInt format, represented as a string)',
-    example: '1000000000000', // Representing a large number as a string
   })
   @IsString() // Validate as string, then convert to BigInt later
   @isValidBigInt()
@@ -32,7 +30,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Telegram link for communication',
-    example: 'https://t.me/example',
   })
   @IsString()
   @IsOptional()
@@ -40,7 +37,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Materials submitted for the escrow',
-    example: 'Materials for the project...',
   })
   @IsString()
   @IsOptional()
@@ -48,7 +44,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Detailed description of the escrow',
-    example: 'This is a project for developing a website...',
   })
   @IsString()
   @IsOptional()
@@ -56,7 +51,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Public key of the escrow wallet (as base58)',
-    example: '9xqHHH5NbBvgg1SPXEa5o3xPcmxAdk8FS5xUPzSjxrQ2',
   })
   @IsString()
   @IsOptional()
@@ -64,7 +58,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Public key of the freelancer (as base58)',
-    example: '9xqHHH5NbBvgg1SPXEa5o3xPcmxAdk8FS5xUPzSjxrQ3',
   })
   @IsString()
   @IsOptional()
@@ -72,7 +65,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Indicates whether the escrow is private',
-    example: false,
   })
   @IsString()
   @IsOptional()
@@ -80,7 +72,6 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Submission',
-    example: '9xqHHH5Nb',
   })
   @IsString()
   @IsOptional()
@@ -88,19 +79,26 @@ export class FilterEscrowDto {
 
   @ApiPropertyOptional({
     description: 'Indicates whether the escrow has been checked',
-    example: true,
   })
-  @IsBoolean()
+  @IsBooleanString()
   @IsOptional()
   checked: boolean;
 
   @ApiPropertyOptional({
     description: 'Signature for the escrow',
-    example: '3045022100c1e...',
   })
   @IsString()
   @IsOptional()
   signature: string;
+
+  @ApiPropertyOptional({
+    description: 'Status of the escrow contract',
+    example: EscrowStatus.Pending,
+    enum: EscrowStatus,
+  })
+  @IsString()
+  @IsOptional()
+  status: string;
 }
 
 export class FilterEscrowWithPaginationDto extends PartialType(FilterEscrowDto) {

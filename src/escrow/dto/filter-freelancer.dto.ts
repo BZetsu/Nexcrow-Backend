@@ -1,11 +1,17 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString, IsMongoId, Min, IsNumberString } from 'class-validator';
+import {
+  IsOptional,
+  IsString,
+  IsMongoId,
+  Min,
+  IsNumberString,
+  IsBooleanString,
+} from 'class-validator';
 import { ConvertToInt, isValidBigInt } from 'src/common/decorators/util.decorator';
 
 export class FilterFreelancerDto {
   @ApiPropertyOptional({
     description: 'Name of the contact person for the freelancer',
-    example: '',
   })
   @IsString()
   @IsOptional()
@@ -14,7 +20,6 @@ export class FilterFreelancerDto {
   @ApiPropertyOptional({
     type: 'number',
     description: 'Freelancer createdAt as a Unix timestamp (in seconds)',
-    example: 0,
   })
   @IsNumberString()
   @IsOptional()
@@ -23,7 +28,6 @@ export class FilterFreelancerDto {
   @ApiPropertyOptional({
     type: 'string',
     description: 'Amount for the freelancer (in BigInt format, represented as a string)',
-    example: '0', // Representing a large number as a string
   })
   @IsString() // Validate as string, then convert to BigInt later
   @isValidBigInt()
@@ -48,7 +52,6 @@ export class FilterFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Detailed description of the freelancer',
-    example: '',
   })
   @IsString()
   @IsOptional()
@@ -56,7 +59,6 @@ export class FilterFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Public key of the freelancer wallet (as base58)',
-    example: '',
   })
   @IsString()
   @IsOptional()
@@ -64,7 +66,6 @@ export class FilterFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Public key of the freelancer (as base58)',
-    example: '',
   })
   @IsString()
   @IsOptional()
@@ -80,7 +81,6 @@ export class FilterFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Freelancer application status',
-    example: 'ongoing',
   })
   @IsString()
   @IsOptional()
@@ -96,7 +96,6 @@ export class FilterFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Freelancer application time zone',
-    example: 'GMT+1',
   })
   @IsString()
   @IsOptional()
@@ -104,15 +103,13 @@ export class FilterFreelancerDto {
 
   @ApiPropertyOptional({
     description: 'Indicates whether the freelancer has been checked',
-    example: false,
   })
-  @IsBoolean()
+  @IsBooleanString()
   @IsOptional()
   checked: boolean;
 
   @ApiPropertyOptional({
     description: 'Signature of the freelancer',
-    example: '',
   })
   @IsString()
   @IsOptional()
