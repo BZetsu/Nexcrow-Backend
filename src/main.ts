@@ -16,26 +16,33 @@ import './common/utils/ping.util';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
-    cors: true,
     logger: loggerConfig,
   });
+
   const config = app.get(ConfigService);
 
-  // Set up session middleware
+  app.enableCors({
+    origin: [
+      'https://viewer.nexcrow.io',
+      'https://www.nexcrow.io',
+      'https://nexus-admin-app.vercel.app',
+    ],
+    credentials: true,
+  });
+
   app.use(
     session({
-      secret: 'your-secret-key', // Replace with a secure secret
+      secret: 'your-secret-key',
       resave: false,
       saveUninitialized: false,
       cookie: {
         httpOnly: true,
-        secure: false, // Set to `true` in production with HTTPS
-        maxAge: 3600000, // 1 hour
+        secure: false,
+        maxAge: 3600000,
       },
     }),
   );
 
-  // Initialize Passport and enable session support
   app.use(passport.initialize());
   app.use(passport.session());
 
