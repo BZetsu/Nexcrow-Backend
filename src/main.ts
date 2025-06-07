@@ -48,7 +48,7 @@ async function bootstrap() {
   app.useGlobalFilters(new HttpExceptionFilter());
   app.useGlobalInterceptors(new TransformInterceptor());
 
-  setupSwagger(app);
+  // setupSwagger(app);
 
   await app.listen(config.get('app.port'));
   console.log(`App listening on port ${config.get('app.port')}`);
