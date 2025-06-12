@@ -26,6 +26,7 @@ async function bootstrap() {
       'https://viewer.nexcrow.io',
       'https://www.nexcrow.io',
       'https://nexus-admin-app.vercel.app',
+      'https://nexus-escrow.onrender.com',
     ],
     credentials: true,
   });
