@@ -1,0 +1,9 @@
+Remove cookie auth completely
+
+For the nexus user module, the "address" field is always passed. Use it for authentication
+
+For the Escrow module, most important sections take the "escrowAddress" field. Use it for auth
+
+For the Freelancer Application module, the important parts use "applicationAddress"
+
+For the signature section, use the id... talk to someone on this

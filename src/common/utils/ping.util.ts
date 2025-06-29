@@ -14,4 +14,4 @@ export async function pingSelf() {
   }
 }
 
-setInterval(pingSelf, 600000); //10 minutes
+// setInterval(pingSelf, 600000); //10 minutes
