@@ -8,12 +8,14 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CronService } from './common/providers/cron.service';
 import { EscrowModule } from './escrow/escrow.module';
 import { Logger, Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { MailModule } from './mail/mail.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { NexusUserModule } from './nexus-user/nexus-user.module';
 import { NotificationModule } from './notification/notification.module';
 import { paginatePlugin, searchPlugin } from './common/db-plugins';
 import { ScheduleModule } from '@nestjs/schedule';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { UserModule } from './user/user.module';
 import {
   appConfig,
@@ -21,7 +23,11 @@ import {
   databaseConfig,
   mailConfig,
 } from './common/configs/constants';
+import redisConfig from './common/configs/redis.config';
+import { UpstashCacheService } from './common/providers/upstash-cache.service';
 import { SignatureModule } from './signature/signature.module';
+import { Escrow, escrowSchema } from './escrow/escrow.schema';
+import { NexusUser, nexusUserSchema } from './nexus-user/nexus-user.schema';
 
 // import { CacheInterceptor, CacheModule } from '@nestjs/cache-manager';
 // import { APP_INTERCEPTOR } from '@nestjs/core';
@@ -32,11 +38,16 @@ import { SignatureModule } from './signature/signature.module';
     //   isGlobal: true,
     //   ttl: 1 * 60 * 60, // 12 hours
     // }),
+    // Security: Rate limiting to prevent DoS attacks (including qs vulnerability mitigation)
+    ThrottlerModule.forRoot([{
+      ttl: 60000, // Time window: 60 seconds
+      limit: 100, // Max 100 requests per minute per IP
+    }]),
     CommonModule,
     ConfigModule.forRoot({
       envFilePath: '.env',
       isGlobal: true,
-      load: [appConfig, databaseConfig, mailConfig, cloudinaryConfig],
+      load: [appConfig, databaseConfig, mailConfig, cloudinaryConfig, redisConfig],
     }),
     MongooseModule.forRootAsync({
       inject: [ConfigService],
@@ -51,6 +62,11 @@ import { SignatureModule } from './signature/signature.module';
         },
       }),
     }),
+    // Import model schemas for platform stats
+    MongooseModule.forFeature([
+      { name: Escrow.name, schema: escrowSchema },
+      { name: NexusUser.name, schema: nexusUserSchema },
+    ]),
     AuthModule,
     MailModule,
     UserModule,
@@ -64,11 +80,17 @@ import { SignatureModule } from './signature/signature.module';
   controllers: [AppController],
   providers: [
     AppService,
+    UpstashCacheService,
     // {
     //   provide: APP_INTERCEPTOR,
     //   useClass: CacheInterceptor,
     // },
     CronService,
+    // Security: Apply rate limiting globally to all routes
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
   ],
 })
 export class AppModule {}

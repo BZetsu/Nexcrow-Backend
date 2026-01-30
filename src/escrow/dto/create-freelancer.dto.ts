@@ -108,4 +108,19 @@ export class CreateFreelancerDto {
   @IsString()
   @IsOptional()
   timeZone: string;
+
+  @ApiPropertyOptional({
+    description: 'Auto-approve this application (for direct contract invitations)',
+    example: false,
+  })
+  @IsOptional()
+  autoApproved?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Telegram username (without @)',
+    example: 'johndoe',
+  })
+  @IsString()
+  @IsOptional()
+  telegramUsername?: string;
 }

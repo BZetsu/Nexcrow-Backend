@@ -8,7 +8,8 @@ export interface IEscrow {
   materials?: string; // will be added later
   description: string;
   escrowAddress: string; // from anchorWallet.publicKey.toBase58()
-  freelancerAddress?: string; // from freelancerApply
+  freelancerAddress?: string; // from freelancerApply (accepted freelancer)
+  recipientAddress?: string; // 🎯 Direct contract: Intended recipient (set at creation)
   private?: boolean; // boolean, will be added later
   submission: string;
 
@@ -16,6 +17,7 @@ export interface IEscrow {
   signature: string;
 
   status: string;
+  startedAt?: Date; // Timestamp when escrow was started
 }
 
 export enum EscrowStatus {

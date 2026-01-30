@@ -57,6 +57,15 @@ export class Freelancer implements IFreelancer {
 
   @Prop()
   signature: string;
+
+  @Prop({ default: false })
+  autoApproved?: boolean;
+
+  @Prop()
+  telegramUsername?: string;
+
+  @Prop()
+  approvedAt?: Date;
 }
 
 export const freelancerSchema = SchemaFactory.createForClass(Freelancer);

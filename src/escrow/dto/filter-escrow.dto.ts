@@ -64,6 +64,13 @@ export class FilterEscrowDto {
   freelancerAddress: string;
 
   @ApiPropertyOptional({
+    description: 'Intended recipient for direct contracts (filter by recipient)',
+  })
+  @IsString()
+  @IsOptional()
+  recipientAddress: string;
+
+  @ApiPropertyOptional({
     description: 'Indicates whether the escrow is private',
   })
   @IsString()

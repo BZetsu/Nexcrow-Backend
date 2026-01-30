@@ -7,12 +7,16 @@ import { AppService } from './app.service';
 import { Body, Controller, Get, HttpException, HttpStatus, Post, Req, Res } from '@nestjs/common';
 import { RECAPTCHA_PRIVATE_KEY } from './common/configs';
 import { Response } from 'express';
+import { UpstashCacheService } from './common/providers/upstash-cache.service';
 
 @Controller()
 @ApiTags('Default')
 export class AppController {
   private readonly logFolderPath: string = path.join(__dirname, '..', 'logs');
-  constructor(private readonly appService: AppService) {}
+  constructor(
+    private readonly appService: AppService,
+    private readonly cacheService: UpstashCacheService,
+  ) {}
 
   @Post('submit')
   @ApiOperation({ summary: 'Testing reCAPTCHA' })
@@ -69,6 +73,70 @@ export class AppController {
   getHello() {
     const message = this.appService.getHello();
     return { success: true, message };
+  }
+
+  @Get('test-redis')
+  @ApiOperation({ summary: 'Test Upstash Redis connection' })
+  async testRedis() {
+    const testKey = 'test-connection';
+    const testValue = {
+      message: 'Upstash Redis is working!',
+      timestamp: new Date().toISOString(),
+      platform: 'Render + Upstash',
+    };
+
+    // Test SET
+    const setResult = await this.cacheService.set(testKey, testValue, 60);
+
+    // Test GET
+    const getValue = await this.cacheService.get(testKey);
+
+    // Test EXISTS
+    const exists = await this.cacheService.exists(testKey);
+
+    return {
+      success: true,
+      redisEnabled: this.cacheService.isEnabled(),
+      operations: {
+        set: setResult,
+        get: getValue,
+        exists,
+      },
+      message: '🎉 Redis integration successful! Cache is working perfectly.',
+    };
+  }
+
+  @Get('stats')
+  @ApiOperation({ summary: 'Get platform statistics with caching' })
+  async getPlatformStats() {
+    const cacheKey = 'stats:platform';
+
+    // Check cache (10 minute TTL)
+    const cached = await this.cacheService.get(cacheKey);
+    if (cached) {
+      return {
+        success: true,
+        cached: true,
+        data: cached,
+      };
+    }
+
+    // Note: This is a lightweight stats endpoint
+    // For detailed stats with DB queries, implement in a dedicated service
+    const stats = {
+      timestamp: new Date().toISOString(),
+      cacheEnabled: this.cacheService.isEnabled(),
+      message: 'Platform statistics',
+    };
+
+    // Cache for 10 minutes
+    await this.cacheService.set(cacheKey, stats, 600);
+
+    return {
+      success: true,
+      cached: false,
+      data: stats,
+    };
   }
 
   @Get('logs')

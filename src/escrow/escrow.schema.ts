@@ -37,6 +37,9 @@ export class Escrow implements IEscrow {
   @Prop()
   freelancerAddress?: string;
 
+  @Prop()
+  recipientAddress?: string; // 🎯 Direct contract: Intended recipient (set at creation)
+
   @Prop({ default: false })
   private?: boolean;
 

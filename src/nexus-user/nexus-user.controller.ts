@@ -49,6 +49,39 @@ export class NexusUserController {
     return this.nexusUserService.create(createNexusUserDto);
   }
 
+  @Get('/resolve/:identifier')
+  @ApiOperation({
+    summary: 'Resolve username or wallet address to wallet address',
+    description: 'Accepts either a username (e.g., "john") or a wallet address and returns the wallet address',
+  })
+  async resolveIdentifier(@Param('identifier') identifier: string) {
+    const trimmed = identifier.trim();
+
+    // Check if it's already a wallet address (Solana addresses are 32-44 chars, base58)
+    const looksLikeWallet = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(trimmed);
+
+    if (looksLikeWallet) {
+      return {
+        success: true,
+        walletAddress: trimmed,
+      };
+    }
+
+    // It's a username - look it up (with caching via service)
+    const user = await this.nexusUserService.findOne({
+      name: new RegExp(`^${trimmed}$`, 'i'),
+    });
+
+    if (!user || !user.address) {
+      throw new NotFoundException(`User "${trimmed}" not found or has no wallet address`);
+    }
+
+    return {
+      success: true,
+      walletAddress: user.address,
+    };
+  }
+
   @Get('/:address')
   @ApiOperation({ summary: 'Find a user by its anchor wallet address' })
   async findOne(@Param('address') address: string) {

@@ -9,6 +9,7 @@ import { loggerConfig } from './common/utils/logger.util';
 import { NestFactory } from '@nestjs/core';
 import { TransformInterceptor } from './common/interceptors/transform.intrerceptor';
 import { ValidationPipe } from '@nestjs/common';
+import * as express from 'express';
 // import './common/utils/ping.util';
 
 //self ping
@@ -22,6 +23,8 @@ async function bootstrap() {
 
   app.enableCors({
     origin: [
+      'http://localhost:3000',
+      'http://localhost:3001', 
       'https://viewer.nexcrow.io',
       'https://www.nexcrow.io',
       'https://nexus-admin-app.vercel.app',
@@ -49,6 +52,15 @@ async function bootstrap() {
   app.setGlobalPrefix(config.get('app.apiPrefix'), {
     exclude: ['/'],
   });
+  
+  // Security: Mitigate qs DoS vulnerability by limiting request body and URL size
+  app.use(express.json({ limit: '1mb' })); // Limit JSON payload size
+  app.use(express.urlencoded({ 
+    extended: true, 
+    limit: '1mb',
+    parameterLimit: 100 // Limit number of parameters to prevent qs DoS
+  }));
+  
   app.use(helmet());
   app.use(cookieParser());
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));

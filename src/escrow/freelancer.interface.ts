@@ -17,6 +17,7 @@ export interface IFreelancer {
 
   checked: boolean;
   signature: string;
+  approvedAt?: Date; // Timestamp when application was approved
 }
 
 export interface IFreelancerDocument extends IFreelancer, Document {}

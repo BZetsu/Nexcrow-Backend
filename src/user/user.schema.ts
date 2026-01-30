@@ -7,7 +7,7 @@ import { IUser, Roles, Status, UserType } from './user.interface';
   timestamps: true,
   toJSON: {
     virtuals: true,
-    transform: function (doc, ret) {
+    transform: function (_doc, ret: Record<string, unknown>) {
       delete ret._id;
       delete ret.__v;
       delete ret.password;

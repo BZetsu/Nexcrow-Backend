@@ -13,10 +13,14 @@ export const appConfig = registerAs('app', () => ({
   // emailUser: process.env.EMAIL_SENDER,
 }));
 
-export const databaseConfig = registerAs('db', () => ({
-  name: process.env.MONGO_DB_NAME || 'nexus',
-  url: process.env.MONGO_DB_URL + MONGO_DB_NAME || 'mongodb://localhost:27017/' + MONGO_DB_NAME,
-}));
+export const databaseConfig = registerAs('db', () => {
+  const dbName = process.env.MONGO_DB_NAME || 'nexus';
+  const dbUrl = process.env.MONGO_DB_URL || `mongodb://localhost:27017/${dbName}`;
+  return {
+    name: dbName,
+    url: dbUrl,
+  };
+});
 
 export const cloudinaryConfig = registerAs('cloudinary', () => ({
   name: process.env.CLOUDINARY_API_NAME || 'cloudinary',
@@ -40,7 +44,7 @@ export const CLOUDINARY_API_SECRET = process.env.CLOUDINARY_API_SECRET || 'xxxx'
 
 export const MONGO_DB_NAME = process.env.MONGO_DB_NAME || 'nexus';
 export const MONGO_DB_URL =
-  process.env.MONGO_DB_URL + MONGO_DB_NAME || 'mongodb://localhost:27017/' + MONGO_DB_NAME;
+  process.env.MONGO_DB_URL || `mongodb://localhost:27017/${MONGO_DB_NAME}`;
 
 export const PORT = process.env.PORT || 5000;
 

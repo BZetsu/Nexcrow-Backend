@@ -152,6 +152,14 @@ export class InitEscrowDto {
   // @IsOptional()
   // freelancerAddress?: string;
 
+  @ApiPropertyOptional({
+    description: '(Update) Intended recipient for direct contracts',
+    example: 'Zejaymes',
+  })
+  @IsString()
+  @IsOptional()
+  recipientAddress?: string;
+
   // @ApiPropertyOptional({
   //   description: '(Update) Indicates whether the escrow is private',
   //   example: false,

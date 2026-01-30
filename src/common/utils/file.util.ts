@@ -24,7 +24,8 @@ export function storeFileInTempFolder(data: string | Buffer, extension: string):
   const filePath = path.join(tempDir, fileName);
 
   return new Promise<string>((resolve, reject) => {
-    fs.writeFile(filePath, data, (err) => {
+    const writeData = typeof data === 'string' ? data : new Uint8Array(data);
+    fs.writeFile(filePath, writeData, { encoding: 'utf-8' }, (err) => {
       if (err) {
         reject(err);
       } else {
